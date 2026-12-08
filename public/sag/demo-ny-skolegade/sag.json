@@ -1,0 +1,315 @@
+{
+  "id": "demo-ny-skolegade",
+  "demo": true,
+  "liveUrl": "https://zenkodanmark.github.io/zenko-asbest-portal/sag/demo-ny-skolegade/",
+  "plakatSti": "plakat.html",
+  "titel": "Demosag, Ny Skolegade",
+  "adresse": "Ny Skolegade 13",
+  "postnr": "8723",
+  "by": "Løsning",
+  "bygning": "Bygning 7",
+  "arbejde": "Asbest, bølgeeternit tag",
+  "bygherre": "[UDFYLD]",
+  "periode": "[UDFYLD]",
+  "sluse": "[UDFYLD]",
+  "foerstehjaelp": "Før personen ud af området via slusen hvis muligt. Livreddende førstehjælp går forud.",
+  "foerstehjaelpNote": "[TJEK] mod Zenkos beredskabsplan",
+  "faRolle": "Fagligt ansvarlig",
+  "telefon": "+45 23232383",
+  "virksomhed": "Zenko Danmark ApS",
+  "cvr": "42285757",
+  "etaper": [
+    "Etape 1: [UDFYLD]",
+    "Etape 2: [UDFYLD]",
+    "Etape 3: [UDFYLD]"
+  ],
+  "metode": [
+    "Telt i telt",
+    "3-kammersluse",
+    "Affaldssluse med løbende nedkranning af big bags",
+    "Langsomtgående dyksav med procesudsug"
+  ],
+  "bemanding": [
+    "2 medarbejdere, kompetenceniveau 1",
+    "2 medarbejdere, kompetenceniveau 2",
+    "2 medarbejdere, kompetenceniveau 3",
+    "1 fagligt ansvarlig"
+  ],
+  "vaernemidler": [
+    "Turbomaske med P3-filter",
+    "Dragt",
+    "Handsker",
+    "Gummistøvler"
+  ],
+  "luftrenser": {
+    "rumfang": "2.270 m³",
+    "skift": "10 luftskifter i timen",
+    "ydelse": "22.700 m³/t"
+  },
+  "skilt": [
+    "PAS PÅ! ASBESTARBEJDE",
+    "Ingen adgang for uvedkommende"
+  ],
+  "kontrol": {
+    "navn": "Byggeriets Kvalitetskontrol A/S",
+    "adresse": "Ådalen 15, 6600 Vejen",
+    "telefon": "72 16 01 10"
+  },
+  "sektioner": [
+    {
+      "id": "sagsinfo",
+      "titel": "Sagsinfo",
+      "tekst": [
+        "Bygherre: [UDFYLD]",
+        "Periode: [UDFYLD]",
+        "Etaper: 3. Indholdet i den enkelte etape er ikke udfyldt i denne demo."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Sagsinfo",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/sagsinfo.pdf"
+        },
+        {
+          "navn": "Kvalitetshåndbog, KLS version 0.3",
+          "status": "Udkast",
+          "dato": "8.12.2026",
+          "fil": "../../docs/KLS-Zenko-Danmark-asbest-v3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "anmeldelser",
+      "titel": "Anmeldelser",
+      "tekst": [
+        "Anmeldelse til Arbejdstilsynet sendes digitalt via Virk, før arbejdet begynder, så vidt muligt senest 3 dage før.",
+        "Affaldsanmeldelse til kommunen skal ske af bygherren. Kvittering: [UDFYLD].",
+        "[TJEK] Afslutning senest 3 uger efter. Fristen står ikke som kontrolleret regel i KLS version 0.3."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Anmeldelse til Arbejdstilsynet via Virk",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/anmeldelse-at.pdf"
+        },
+        {
+          "navn": "Affaldsanmeldelse til kommunen, bygherre",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/anmeldelse-kommune.pdf"
+        },
+        {
+          "navn": "Afslutning",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/afslutning.pdf"
+        }
+      ]
+    },
+    {
+      "id": "arbejdsplan",
+      "titel": "Arbejdsplan og udførelse",
+      "tekst": [
+        "Etape 1: [UDFYLD]",
+        "Etape 2: [UDFYLD]",
+        "Etape 3: [UDFYLD]",
+        "Fælles for sagen: telt i telt, 3-kammersluse, affaldssluse med løbende nedkranning af big bags, langsomtgående dyksav med procesudsug."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Arbejdsplan",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/arbejdsplan.pdf"
+        }
+      ]
+    },
+    {
+      "id": "apv",
+      "titel": "APV",
+      "tekst": [
+        "Arbejdspladsvurdering for sagen. Indhold: [UDFYLD]."
+      ],
+      "dokumenter": [
+        {
+          "navn": "APV",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/apv.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pss",
+      "titel": "PSS",
+      "tekst": [
+        "Pladsholder til PSS. Indhold: [UDFYLD]."
+      ],
+      "dokumenter": [
+        {
+          "navn": "PSS",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/pss.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ks",
+      "titel": "KS",
+      "tekst": [
+        "Proceskontrol og slutkontrol. Resultat: [UDFYLD]. Området er ikke frigivet i denne demo."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Proceskontrol",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/proceskontrol.pdf"
+        },
+        {
+          "navn": "Slutkontrol",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/slutkontrol.pdf"
+        }
+      ]
+    },
+    {
+      "id": "instruktion",
+      "titel": "Instruktion",
+      "tekst": [
+        "Instruktion af holdet før start. Kvittering: [UDFYLD]."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Instruktion",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/instruktion.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bemanding",
+      "titel": "Bemanding",
+      "tekst": [
+        "Kun roller. Ingen navne.",
+        "2 medarbejdere, kompetenceniveau 1.",
+        "2 medarbejdere, kompetenceniveau 2.",
+        "2 medarbejdere, kompetenceniveau 3.",
+        "1 fagligt ansvarlig."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Bemanding, kun roller",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/bemanding.pdf"
+        }
+      ]
+    },
+    {
+      "id": "vaernemidler",
+      "titel": "Værnemidler",
+      "tekst": [
+        "Turbomaske med P3-filter.",
+        "Dragt.",
+        "Handsker.",
+        "Gummistøvler."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Værnemidler",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/vaernemidler.pdf"
+        }
+      ]
+    },
+    {
+      "id": "luftrenser",
+      "titel": "Luftrenser",
+      "tekst": [
+        "Rumfang i demoen: 2.270 m³.",
+        "10 luftskifter i timen giver 22.700 m³/t.",
+        "KLS'en nævner, at kursusmaterialet anbefaler ca. 10 luftskift i timen. Rumfang og ydelse her er demosagens egne tal."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Luftrenser og luftskifte",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/luftrenser.pdf"
+        }
+      ]
+    },
+    {
+      "id": "maaling",
+      "titel": "Målinger og frigivelse",
+      "tekst": [
+        "Måleresultater: [UDFYLD].",
+        "Frigivelse: [UDFYLD]. Ikke frigivet i denne demo."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Målinger og frigivelse",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/maaling.pdf"
+        }
+      ]
+    },
+    {
+      "id": "affald",
+      "titel": "Affald og kvitteringer",
+      "tekst": [
+        "Transportør og modtager: [UDFYLD].",
+        "Kvittering for aflevering: [UDFYLD]."
+      ],
+      "dokumenter": [
+        {
+          "navn": "Affald og kvitteringer",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/affald.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kontrol",
+      "titel": "Kontrolinstans",
+      "tekst": [
+        "Byggeriets Kvalitetskontrol A/S",
+        "Ådalen 15, 6600 Vejen",
+        "Tlf. 72 16 01 10"
+      ],
+      "dokumenter": [
+        {
+          "navn": "Korrespondance med kontrolinstansen",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/kontrolinstans.pdf"
+        }
+      ]
+    },
+    {
+      "id": "skiltning",
+      "titel": "Skiltning",
+      "tekst": [
+        "PAS PÅ! ASBESTARBEJDE",
+        "Ingen adgang for uvedkommende"
+      ],
+      "dokumenter": [
+        {
+          "navn": "Skiltetekst",
+          "status": "DEMO",
+          "dato": "[UDFYLD]",
+          "fil": "docs/skiltning.pdf"
+        }
+      ]
+    }
+  ]
+}

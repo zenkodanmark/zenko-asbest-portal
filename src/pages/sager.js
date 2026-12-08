@@ -2,7 +2,7 @@ import { BILAG_05, BILAG_08, BILAG_08A, BILAG_08B } from '../checklists.js';
 import {
   COMPANY, STATUS_LABEL, TYPE_LABEL, checkCount, sagsnrForslag, skemaForType, visDato,
 } from '../model.js';
-import { areaInput, checkInput, checkList, esc, radioGroup, selectInput, textInput } from '../format.js';
+import { areaInput, checkInput, checkList, demoPlakatHref, demoSagHref, esc, radioGroup, selectInput, textInput } from '../format.js';
 
 const TABS = [
   ['stamdata', 'Stamdata'],
@@ -23,6 +23,11 @@ export function renderSager(state) {
       <h1>Sager</h1>
       <p>Hver sag samler aftale, anmeldelse, tjeklister, tilsyn, slutevaluering og frigivelse. Data bliver i denne browser.</p>
     </header>
+    <section class="card card-demo">
+      <header class="card-h"><h2>Demosag, Ny Skolegade</h2><span class="badge badge-draft">DEMO</span></header>
+      <p>Offentlig side uden kodeord, med alle demodokumenter og en QR-plakat. Den ligger ikke i denne browsers sagsliste.</p>
+      <p><a href="${esc(demoSagHref())}">Åbn demosag</a> · <a href="${esc(demoPlakatHref())}">A4-plakat</a></p>
+    </section>
     <div class="toolbar noprint">
       <input id="sag-soeg" data-filter="sager" type="search" placeholder="Søg adresse, nummer eller bygherre" aria-label="Søg i sager">
       <a class="btn btn-primary" href="#/sager/ny">Opret sag</a>

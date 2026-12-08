@@ -1,5 +1,5 @@
 import { COMPANY, fieldStats, naesteEvaluering, STATUS_LABEL, TYPE_KORT, visDato } from '../model.js';
-import { esc, pdfHref } from '../format.js';
+import { demoPlakatHref, demoSagHref, esc, pdfHref } from '../format.js';
 
 export function renderDashboard(state) {
   const stats = fieldStats(state);
@@ -43,6 +43,11 @@ export function renderDashboard(state) {
         <div class="bar"><span style="width:${pct}%"></span></div>
       </div>
       <p class="hero-links"><a href="${esc(pdfHref())}" target="_blank" rel="noopener">Åbn KLS version 0.3 (PDF)</a></p>
+    </section>
+    <section class="card card-demo">
+      <header class="card-h"><h2>Demosag til scanning</h2><span class="badge badge-draft">DEMO</span></header>
+      <p>Offentlig side uden kodeord: Ny Skolegade 13, 8723 Løsning. Nøddata, dokumenter og QR-plakat. Kun en demonstration.</p>
+      <p class="hero-links"><a href="${esc(demoSagHref())}">Åbn demosag</a> · <a href="${esc(demoPlakatHref())}">A4-plakat</a></p>
     </section>
     <div class="stats">
       <a class="stat" href="#/kls"><span>Åbne felter</span><strong>${stats.aabne}</strong><small>af ${stats.iAlt} i afsnit 3.1</small></a>

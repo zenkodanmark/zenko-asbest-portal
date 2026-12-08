@@ -11,6 +11,14 @@ export function pdfHref() {
   return `${import.meta.env.BASE_URL}docs/KLS-Zenko-Danmark-asbest-v3.pdf`;
 }
 
+export function demoSagHref() {
+  return `${import.meta.env.BASE_URL}sag/demo-ny-skolegade/`;
+}
+
+export function demoPlakatHref() {
+  return `${import.meta.env.BASE_URL}sag/demo-ny-skolegade/plakat.html`;
+}
+
 function idFor(bind) {
   return `f-${String(bind).replace(/[^a-z0-9]+/gi, '-')}`;
 }

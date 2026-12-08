@@ -36,6 +36,12 @@ Det er et udkast, ikke rigtig sikkerhed. GitHub Pages er offentligt. Enhver kan 
 
 Skriv ikke CPR-nummer eller helbredsoplysninger i portalen. Asbestprotokol og helbredsoplysninger holdes adskilt fra KLS.
 
+## Offentlige sagssider
+
+Sider under `sag/` er offentlige for alle, der har linket. De har ingen kodeord, fordi en QR-kode skal kunne åbnes af redning og kontrol. Læg kun data der, som tåler at være offentlige. Ingen CPR, ingen personnavne og ingen kodeord.
+
+Demosagen ligger i `data/demo-ny-skolegade.json` og vises på `sag/demo-ny-skolegade/`. Plakaten med QR ligger på `sag/demo-ny-skolegade/plakat.html`. Den er mærket DEMO og er ikke en rigtig sag.
+
 ## Lokal kørsel
 
 Kræver Node.js 20 eller nyere.
@@ -66,3 +72,4 @@ Kvalitetshåndbogen ligger som `docs/KLS-Zenko-Danmark-asbest-v3.pdf` og følger
 - Data ligger kun i browseren, indtil de eksporteres.
 - Portalen følger den vedhæftede KLS. Affaldsreglerne er i håndbogen markeret som ikke kontrolleret kilde.
 - Dokumentfiler ud over kvalitetshåndbogen ligger i Zenkos OneDrive. Her er der kun plads til links.
+- Offentlige sagssider kan læses af alle med linket. Demosagen må ikke forveksles med en rigtig sag.

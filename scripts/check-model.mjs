@@ -1,5 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { PNG } from 'pngjs';
+import jsQR from 'jsqr';
 import { applyBind } from '../src/bind.js';
 import { BILAG_05, BILAG_08, BILAG_08A, BILAG_08B } from '../src/checklists.js';
 import {
@@ -121,5 +123,25 @@ assert.equal(await auth.passwordMatches('andet-ord'), false, 'forkert kodeord');
 auth.clearPassword();
 assert.equal(auth.hasPassword(), false, 'kodeord er ryddet');
 assert.equal(memory.has('zenko-asbest-portal-v1'), false, 'nulstil rører ikke andre nøgler ved at oprette dem');
+
+const liveUrl = 'https://zenkodanmark.github.io/zenko-asbest-portal/sag/demo-ny-skolegade/';
+const demo = JSON.parse(await readFile(path.join(root, 'data', 'demo-ny-skolegade.json'), 'utf8'));
+assert.equal(demo.demo, true, 'demo');
+assert.equal(demo.liveUrl, liveUrl, 'live url');
+assert.equal(demo.sektioner.length, 14, '14 sektioner');
+const demoTekst = JSON.stringify(demo);
+for (const ord of ['Quitzau', 'Federico', 'Orlandi', 'Ole Christian']) {
+  assert.equal(demoTekst.includes(ord), false, `navn i demo: ${ord}`);
+}
+const sagHtml = await readFile(path.join(root, 'public', 'sag', 'demo-ny-skolegade', 'index.html'), 'utf8');
+const plakatHtml = await readFile(path.join(root, 'public', 'sag', 'demo-ny-skolegade', 'plakat.html'), 'utf8');
+assert.equal(sagHtml.includes('Ring 112'), true, 'nød');
+assert.equal(sagHtml.includes('main.js'), false, 'ingen portal-js');
+assert.equal(sagHtml.includes('kodeord'), false, 'intet kodeord på sagen');
+assert.equal(plakatHtml.includes('ASBESTARBEJDE'), true, 'plakat');
+assert.equal(plakatHtml.includes(liveUrl), true, 'plakat url');
+const png = PNG.sync.read(await readFile(path.join(root, 'public', 'sag', 'demo-ny-skolegade', 'qr.png')));
+const kode = jsQR(Uint8ClampedArray.from(png.data), png.width, png.height);
+assert.equal(kode && kode.data, liveUrl, `qr afkodet: ${kode && kode.data}`);
 
 console.log('check-model: ok');
