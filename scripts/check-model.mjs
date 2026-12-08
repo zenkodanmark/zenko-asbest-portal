@@ -1,0 +1,104 @@
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { applyBind } from '../src/bind.js';
+import { BILAG_05, BILAG_08, BILAG_08A, BILAG_08B } from '../src/checklists.js';
+import {
+  DOKUMENTER, GULE, NIVEAU_KOLONNER, SEKTIONER, defaultState, fieldStats, isFilled,
+  klsCsv, normalize, safeUrl, sagerCsv, svarTekst, tomSag,
+} from '../src/model.js';
+
+const assert = {
+  equal(actual, expected, message) {
+    if (actual !== expected) throw new Error(`${message || 'equal'}: ${actual} !== ${expected}`);
+  },
+  ok(value, message) {
+    if (!value) throw new Error(message || 'expected truthy');
+  },
+};
+
+const state = defaultState();
+const stats = fieldStats(state);
+assert.equal(GULE.length, 28, '28 felter');
+assert.equal(stats.iAlt, 28, 'tælling');
+assert.equal(stats.aabne, 28, 'alle åbne i udgangspunktet');
+assert.equal(stats.udfyldt, 0, 'ingen udfyldt');
+
+const nrs = SEKTIONER.flatMap((sektion) => sektion.nrs);
+assert.equal(nrs.length, 28, 'sektioner dækker 28');
+assert.equal([...nrs].sort((a, b) => a - b).join(','), Array.from({ length: 28 }, (_, i) => i + 1).join(','), 'nr 1 til 28 én gang');
+
+assert.ok(applyBind(state, 'kls:hjemmeside', 'Ingen'), 'hjemmeside');
+assert.equal(isFilled(1, state), true, 'felt 1');
+assert.equal(fieldStats(state).aabne, 27, '27 åbne');
+
+assert.ok(applyBind(state, 'kls:arbejdsleder', 'ja'));
+assert.equal(isFilled(3, state), false, 'navn mangler');
+applyBind(state, 'kls:arbejdslederNavn', 'Formand');
+applyBind(state, 'kls:arbejdslederOpgaver', 'Tilsyn på pladsen');
+assert.equal(isFilled(3, state), true, 'felt 3');
+
+applyBind(state, 'kls:kiForhaandIkke', true);
+assert.equal(state.kls.kiForhaandIkke, true, 'checkbox');
+applyBind(state, 'kls:kiAftale', '2026-12-01');
+assert.equal(isFilled(20, state), true, 'felt 20');
+
+for (const person of state.kls.medarbejdere) {
+  for (const [col] of NIVEAU_KOLONNER) applyBind(state, `med:${person.id}:niveau:${col}`, '3');
+}
+assert.equal(isFilled(27, state), true, 'felt 27');
+assert.equal(isFilled(4, state), false, 'listen er ikke bekræftet');
+applyBind(state, 'kls:medarbejdereKomplet', 'ja');
+assert.equal(isFilled(4, state), false, 'Federico mangler dato');
+applyBind(state, 'kls:federicoDato', '2026-12-01');
+applyBind(state, 'kls:federicoBestaaet', 'ja');
+assert.equal(isFilled(6, state), true, 'felt 6');
+assert.equal(isFilled(4, state), true, 'felt 4');
+
+const sag = tomSag();
+state.sager.push(sag);
+assert.ok(applyBind(state, `sag:${sag.id}:str:adresse`, 'Eksempelvej 1'));
+assert.ok(applyBind(state, `sag:${sag.id}:b05:aftale-klar:status`, 'ok'));
+assert.ok(applyBind(state, `sag:${sag.id}:b05:aftale-klar:note`, 'Klar'));
+assert.equal(sag.b05['aftale-klar'].status, 'ok');
+assert.equal(applyBind(state, `sag:${sag.id}:b05:findes-ikke:status`, 'ok'), false, 'ukendt punkt afvises');
+assert.equal(applyBind(state, 'doc:b01', 'javascript:alert(1)'), true, 'link gemmes som tekst');
+assert.equal(safeUrl('javascript:alert(1)'), '', 'farligt link vises ikke');
+assert.ok(safeUrl('https://example.com/a').startsWith('https://'), 'https link');
+
+const roundtrip = normalize(JSON.parse(JSON.stringify({ kls: state.kls, sager: state.sager, dokumentLinks: state.dokumentLinks })));
+assert.equal(roundtrip.sager[0].adresse, 'Eksempelvej 1', 'import bevarer sag');
+assert.equal(roundtrip.kls.medarbejdere[0].id, 'ole', 'Ole bevares');
+assert.equal(roundtrip.kls.hjemmeside, 'Ingen', 'felt bevares');
+
+const csv = klsCsv(state);
+assert.ok(csv.charCodeAt(0) === 0xfeff, 'BOM');
+assert.equal(csv.trim().split(/\r\n/).length, 29, 'csv rækker');
+assert.ok(sagerCsv(state).includes('Eksempelvej 1'), 'sags-csv');
+assert.ok(svarTekst(1, state).includes('Ingen'), 'svar');
+
+assert.equal(DOKUMENTER.length, 14, '14 dokumenter');
+assert.equal(BILAG_05.length, 31, 'bilag 05');
+assert.equal(BILAG_08.length, 26, 'bilag 08');
+assert.equal(BILAG_08A.length, 16, 'bilag 08A');
+assert.equal(BILAG_08B.length, 15, 'bilag 08B');
+
+const root = path.resolve(import.meta.dirname, '..');
+const files = [];
+async function walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (['node_modules', 'dist', '.git', 'docs'].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walk(full);
+    else if (/\.(js|mjs|css|html|md|yml|svg)$/.test(entry.name)) files.push(full);
+  }
+}
+await walk(root);
+const bad = [];
+for (const file of files) {
+  const text = await readFile(file, 'utf8');
+  if (text.includes('\u2013') || text.includes('\u2014') || text.includes('\u2212')) bad.push(file);
+  if (/\b\d{6}-\d{4}\b/.test(text)) bad.push(`${file} cpr-mønster`);
+}
+assert.equal(bad.length, 0, `ulovlige tegn: ${bad.join(', ')}`);
+
+console.log('check-model: ok');
