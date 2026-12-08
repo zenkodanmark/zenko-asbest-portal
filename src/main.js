@@ -1,4 +1,4 @@
-import { GATE_KEY, passwordMatches } from './auth.js';
+import { GATE_KEY, clearPassword, hasPassword, passwordMatches, savePassword } from './auth.js';
 import { applyBind } from './bind.js';
 import { renderDashboard } from './pages/dashboard.js';
 import { renderDokumenter } from './pages/dokumenter.js';
@@ -193,8 +193,31 @@ function onSubmit(event) {
 
 async function unlock(form) {
   const fejl = document.getElementById('gate-fejl');
-  const input = form.querySelector('input');
+  const input = form.querySelector('#kodeord');
   const password = input?.value || '';
+  if (form.dataset.mode === 'vaelg') {
+    const igen = form.querySelector('#kodeord-igen')?.value || '';
+    if (password.length < 4) {
+      if (fejl) fejl.textContent = 'Kodeordet skal have mindst 4 tegn.';
+      input?.focus();
+      return;
+    }
+    if (password !== igen) {
+      if (fejl) fejl.textContent = 'De to kodeord er ikke ens.';
+      form.querySelector('#kodeord-igen')?.focus();
+      return;
+    }
+    try {
+      await savePassword(password);
+    } catch {
+      if (fejl) fejl.textContent = 'Kodeordet kunne ikke gemmes i denne browser.';
+      return;
+    }
+    form.reset();
+    sessionStorage.setItem(GATE_KEY, 'ok');
+    showApp();
+    return;
+  }
   let ok = false;
   try {
     ok = await passwordMatches(password);
@@ -207,8 +230,8 @@ async function unlock(form) {
     input?.focus();
     return;
   }
+  form.reset();
   sessionStorage.setItem(GATE_KEY, 'ok');
-  if (input) input.value = '';
   showApp();
 }
 
@@ -253,6 +276,7 @@ function onClick(event) {
     sessionStorage.removeItem(GATE_KEY);
     showGate();
   }
+  if (action === 'reset-kodeord') resetKodeord();
   if (action === 'print') window.print();
   if (action === 'export-json') exportJson();
   if (action === 'export-csv-kls') exportText(`zenko-kls-felter-${stamp()}.csv`, klsCsv(load()), 'text/csv;charset=utf-8');
@@ -322,8 +346,22 @@ function exportText(filename, content, type) {
   toast('Filen er hentet til din computer.');
 }
 
+function resetKodeord() {
+  const ok = window.confirm('Nulstil kodeordet i denne browser? KLS-data, sager og dokumentlinks bliver liggende. Derefter kan du vælge et nyt kodeord.');
+  if (!ok) return;
+  try {
+    clearPassword();
+  } catch {
+    const fejl = document.getElementById('gate-fejl');
+    if (fejl) fejl.textContent = 'Kodeordet kunne ikke nulstilles i denne browser.';
+    return;
+  }
+  sessionStorage.removeItem(GATE_KEY);
+  showGate();
+}
+
 function resetData() {
-  if (!window.confirm('Nulstil sletter alt, der er gemt i denne browser. Eksportér først, hvis du skal bruge dataene.')) return;
+  if (!window.confirm('Nulstil sletter KLS-data, sager og dokumentlinks i denne browser. Kodeordet bliver. Eksportér først, hvis du skal bruge dataene.')) return;
   resetStore();
   toast('Data i denne browser er nulstillet.');
   renderView({ focus: false });
@@ -499,6 +537,28 @@ function frameHtml() {
 }
 
 function gateHtml() {
+  const foerste = !hasPassword();
+  const form = foerste
+    ? `<h2>Vælg kodeord</h2>
+      <p>Første besøg i denne browser. Vælg et kodeord, som I husker. Det gemmes kun som hash her.</p>
+      <form id="gate-form" data-mode="vaelg">
+        <label for="kodeord">Kodeord</label>
+        <input id="kodeord" name="kodeord" type="password" autocomplete="new-password" required>
+        <label for="kodeord-igen">Gentag kodeord</label>
+        <input id="kodeord-igen" name="igen" type="password" autocomplete="new-password" required>
+        <button class="btn btn-primary" type="submit">Gem og åbn</button>
+        <p id="gate-fejl" class="form-fejl" role="alert"></p>
+      </form>`
+    : `<h2>Åbn portalen</h2>
+      <p>Til intern brug og til kontrolinstansen.</p>
+      <form id="gate-form" data-mode="ind">
+        <label for="kodeord">Kodeord</label>
+        <input id="kodeord" name="kodeord" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Fortsæt</button>
+        <p id="gate-fejl" class="form-fejl" role="alert"></p>
+      </form>
+      <button type="button" class="btn-text" data-action="reset-kodeord">Glemt kodeord / nulstil</button>
+      <p class="fine">Nulstil fjerner kun kodeordet. KLS-data, sager og dokumentlinks bliver liggende.</p>`;
   return `<div class="gate">
     <section class="gate-hero">
       <p class="kicker">Kvalitetshåndbog | Asbest</p>
@@ -507,14 +567,7 @@ function gateHtml() {
       <p class="gate-sub">Udkast af 8.12.2026. Ikke godkendt af ledelsen eller kontrolinstansen.</p>
     </section>
     <section class="gate-panel">
-      <h2>Åbn portalen</h2>
-      <p>Til intern brug og til kontrolinstansen.</p>
-      <form id="gate-form">
-        <label for="kodeord">Kodeord</label>
-        <input id="kodeord" name="kodeord" type="password" autocomplete="current-password" required>
-        <button class="btn btn-primary" type="submit">Fortsæt</button>
-        <p id="gate-fejl" class="form-fejl" role="alert"></p>
-      </form>
+      ${form}
       <p class="fine">Udkast, ikke rigtig sikkerhed. GitHub Pages er offentligt, og kodeordet beskytter ikke data mod nogen, der læser sidens kode.</p>
     </section>
   </div>`;

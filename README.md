@@ -28,7 +28,11 @@ Tag en eksport, før du rydder browserdata.
 
 ## Adgang
 
-Siden har et kodeord som simpel låge. Det er et udkast, ikke rigtig sikkerhed. GitHub Pages er offentligt. Enhver kan læse sidens kode. Kodeordet står ikke i dette repo. Del kun eksportfiler med dem, der skal se dokumentationen.
+Første gang portalen åbnes i en browser, vælger du selv et kodeord. Det gemmes som hash i browserens localStorage, ikke i repoet og ikke på en server. Næste besøg i samme browser kræver kodeordet.
+
+Glemt kodeord / nulstil fjerner kun kodeordet, efter du har bekræftet det. KLS-data, sager og dokumentlinks bliver liggende, og du kan vælge et nyt kodeord.
+
+Det er et udkast, ikke rigtig sikkerhed. GitHub Pages er offentligt. Enhver kan læse sidens kode. Del kun eksportfiler med dem, der skal se dokumentationen.
 
 Skriv ikke CPR-nummer eller helbredsoplysninger i portalen. Asbestprotokol og helbredsoplysninger holdes adskilt fra KLS.
 

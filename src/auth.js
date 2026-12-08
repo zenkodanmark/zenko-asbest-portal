@@ -1,5 +1,5 @@
-export const PASS_HASH = '6f4f3174be233de44ed1dbf6c8825d21e3bca86df0d61f5f09ce6cb6207c82a9';
 export const GATE_KEY = 'zenko-asbest-gate';
+export const HASH_KEY = 'zenko-asbest-kodeord';
 
 export async function sha256(text) {
   const data = new TextEncoder().encode(text);
@@ -7,7 +7,26 @@ export async function sha256(text) {
   return [...new Uint8Array(buf)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export async function passwordMatches(password) {
+export function hasPassword() {
+  try {
+    return Boolean(localStorage.getItem(HASH_KEY));
+  } catch {
+    return false;
+  }
+}
+
+export async function savePassword(password) {
   const hash = await sha256(password);
-  return hash === PASS_HASH;
+  localStorage.setItem(HASH_KEY, hash);
+}
+
+export async function passwordMatches(password) {
+  const stored = localStorage.getItem(HASH_KEY);
+  if (!stored) return false;
+  const hash = await sha256(password);
+  return hash === stored;
+}
+
+export function clearPassword() {
+  localStorage.removeItem(HASH_KEY);
 }

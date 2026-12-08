@@ -101,4 +101,25 @@ for (const file of files) {
 }
 assert.equal(bad.length, 0, `ulovlige tegn: ${bad.join(', ')}`);
 
+const authSrc = await readFile(path.join(root, 'src/auth.js'), 'utf8');
+assert.equal(authSrc.includes('PASS_HASH'), false, 'fast kodeord er fjernet');
+assert.equal(files.some((file) => file.endsWith(`${path.sep}src${path.sep}auth.js`)), true, 'auth.js er med i gennemgangen');
+
+const memory = new Map();
+globalThis.localStorage = {
+  getItem(key) { return memory.has(key) ? memory.get(key) : null; },
+  setItem(key, value) { memory.set(key, String(value)); },
+  removeItem(key) { memory.delete(key); },
+};
+const auth = await import('../src/auth.js');
+assert.equal(auth.hasPassword(), false, 'intet kodeord endnu');
+await auth.savePassword('test-port');
+assert.equal(auth.hasPassword(), true, 'hash er gemt');
+assert.equal(memory.get(auth.HASH_KEY) === 'test-port', false, 'klartekst gemmes ikke');
+assert.equal(await auth.passwordMatches('test-port'), true, 'rigtigt kodeord');
+assert.equal(await auth.passwordMatches('andet-ord'), false, 'forkert kodeord');
+auth.clearPassword();
+assert.equal(auth.hasPassword(), false, 'kodeord er ryddet');
+assert.equal(memory.has('zenko-asbest-portal-v1'), false, 'nulstil rører ikke andre nøgler ved at oprette dem');
+
 console.log('check-model: ok');

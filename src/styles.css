@@ -445,6 +445,17 @@ tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #f7fbfb; 
 .gate-panel h2 { margin-bottom: 8px; color: var(--navy); }
 .gate-panel form { display: grid; gap: 8px; margin-top: 18px; }
 .gate-panel .btn { margin-top: 6px; }
+.btn-text {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--teal-2);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.btn-text:hover { color: var(--navy); }
 
 .backdrop { border: 0; background: rgba(8, 28, 40, 0.45); }
 
