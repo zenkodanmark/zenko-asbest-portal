@@ -62,7 +62,7 @@ function list(items) {
 
 function docs(items) {
   return `<ul class="dok">${items.map((dok) => {
-    const badge = dok.status === 'Udkast' ? 'badge badge-udkast' : 'badge';
+    const badge = dok.status === 'Gældende' ? 'badge badge-ok' : 'badge';
     const label = dok.fil.endsWith('.pdf') ? 'Åbn PDF' : 'Åbn';
     return `<li>
       <strong>${esc(dok.navn)}</strong>
@@ -131,7 +131,7 @@ function pageHtml() {
         <span>${esc(sag.skilt[1])}</span>
       </div>
     </section>
-    <p class="fine">Adresse i denne demo: ${esc(adresse)}. Bygherre og periode: ${esc(sag.bygherre)} / ${esc(sag.periode)}. Kontrollér nødteksten mod beredskabsplanen før rigtig brug.</p>
+    <p class="fine">Adresse i denne demo: ${esc(adresse)}. Bygherre og periode: ${esc(sag.bygherre)} / ${esc(sag.periode)}. Nødprocedure på en rigtig sag skrives i bilag 11.</p>
   </main>
 </body>
 </html>

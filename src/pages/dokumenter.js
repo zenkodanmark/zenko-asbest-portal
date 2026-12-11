@@ -1,12 +1,12 @@
 import { DOKUMENTER, safeUrl } from '../model.js';
-import { esc, linkHtml, pdfHref } from '../format.js';
+import { esc, klsDocxHref, klsPdfHref, linkHtml } from '../format.js';
 
 export function renderDokumenter(state) {
   const kats = ['Alle', 'Kvalitetshåndbog', 'Styring', 'Sagsbilag'];
   return `<header class="page-h">
       <p class="eyebrow">Bibliotek</p>
       <h1>Dokumenter</h1>
-      <p>KLS version 0.3 og bilag 01 til 11, 08A og 08B. Selve filerne, bortset fra kvalitetshåndbogen, ligger i Zenkos OneDrive. Indsæt delingslinket her.</p>
+      <p>KLS og bilag 01 til 11, herunder 08A og 08B. Håndbogen kan ses og hentes her. Øvrige filer kan ligge som delingslink fra OneDrive.</p>
     </header>
     <div class="toolbar noprint">
       <div class="filters" role="group" aria-label="Kategori">
@@ -34,16 +34,18 @@ function dokumentRaekke(dok, state) {
   const href = safeUrl(raw);
   const soeg = `${dok.nr} ${dok.titel} ${dok.kategori}`.toLowerCase();
   const fil = dok.fil
-    ? `<a href="${esc(pdfHref())}" target="_blank" rel="noopener">PDF i portalen</a>`
+    ? `<a href="${esc(klsPdfHref())}" target="_blank" rel="noopener">Se KLS</a> <a href="${esc(klsDocxHref())}" download>Hent KLS</a>`
     : '';
-  const link = href ? linkHtml(href, 'Åbn delingslink') : '<span class="muted">Intet link</span>';
+  const link = href
+    ? linkHtml(href, 'Åbn delingslink')
+    : (dok.fil ? '' : '<span class="muted">Intet link</span>');
   return `<tr data-kat="${esc(dok.kategori)}" data-search="${esc(soeg)}">
     <td data-label="Nr.">${esc(dok.nr)}</td>
     <td data-label="Dokument"><strong>${esc(dok.titel)}</strong><br><span class="muted">${esc(dok.grundlag)}</span></td>
     <td data-label="Kategori">${esc(dok.kategori)}</td>
     <td data-label="Version">${esc(dok.version)}</td>
     <td data-label="Dato">${esc(dok.dato)}</td>
-    <td data-label="Status"><span class="badge badge-draft">${esc(dok.status)}</span></td>
+    <td data-label="Status"><span class="badge ${dok.status === 'Gældende' ? 'badge-ok' : 'badge-draft'}">${esc(dok.status)}</span></td>
     <td data-label="Opbevaring">${esc(dok.opbevaring)}</td>
     <td data-label="Link">
       <div class="link-cell">

@@ -1,5 +1,5 @@
-import { COMPANY, svarTekst, visDato } from '../model.js';
-import { defRowHtml, defRows, esc, linkHtml } from '../format.js';
+import { COMPANY, OPBEVARING, REGLER, UDSTYR, svarTekst, visDato } from '../model.js';
+import { defRows, esc, linkHtml } from '../format.js';
 
 export function renderVirksomhed(state) {
   const k = state.kls;
@@ -7,13 +7,12 @@ export function renderVirksomhed(state) {
   const leder = k.arbejdsleder === 'ja'
     ? `${k.arbejdslederNavn}${k.arbejdslederOpgaver ? `. ${k.arbejdslederOpgaver}` : ''}`
     : k.arbejdsleder === 'ingen' ? 'Ingen' : '';
-  const federicoDato = k.federicoDato ? visDato(k.federicoDato) : '';
-  const med = (k.medarbejdere || []).map((m) => esc(m.navn)).join(', ');
+  const federicoDato = k.federicoDato ? visDato(k.federicoDato) : COMPANY.federicoAmu;
 
   return `<header class="page-h">
       <p class="eyebrow">Organisation</p>
       <h1>Virksomhed og organisation</h1>
-      <p>Oplysningerne er hentet fra KLS version 0.3 af 8.12.2026. Gule felter rettes under Udfyld KLS.</p>
+      <p>Oplysningerne følger KLS, gældende fra ${esc(COMPANY.dato)}. Stamdata kan rettes under KLS-data.</p>
     </header>
     <section class="card">
       <header class="card-h"><h2>Virksomhedens data</h2></header>
@@ -27,36 +26,41 @@ export function renderVirksomhed(state) {
           ['E-mail', COMPANY.email],
           ['Geografisk område', COMPANY.omraade],
           ['AUT-nr.', COMPANY.aut],
-          ['Hjemmeside', svarTekst(1, state)],
-          ['Typiske kunder', svarTekst(2, state)],
+          ['Portal', svarTekst(1, state) || COMPANY.portal],
+          ['Kunder', svarTekst(2, state)],
+          ['Grundlag', COMPANY.grundlag],
         ])}
       </table>
-      <p class="note">Data skal stemme med CVR og med afgørelsen om autorisation. CPR-nummer skrives ikke her. Det oplyses kun i ansøgningen på Virk.</p>
+      <p class="note">Data skal stemme med CVR og med afgørelsen om autorisation. CPR-nummer skrives ikke her.</p>
     </section>
     <section class="card">
-      <header class="card-h"><h2>Organisation</h2><a href="#/kls">Ret åbne felter</a></header>
+      <header class="card-h"><h2>Organisation</h2><a href="#/kls">KLS-data</a></header>
       <table class="def">
         ${defRows([
-          ['Direktør / ejer', COMPANY.direktor],
+          ['Direktør', COMPANY.direktor],
           ['KLS-ansvarlig', COMPANY.klsa],
-          ['Fagligt ansvarlig', COMPANY.fa],
-          ['Stedfortræder', COMPANY.stedfortraeder],
+          ['Fagligt ansvarlig', `${COMPANY.fa}, ${COMPANY.faTimer.toLowerCase()}`],
+          ['Stedfortræder', `${COMPANY.stedfortraeder}, niveau ${COMPANY.federicoNiveau}`],
           ['Arbejdsleder / formand', leder],
           ['Administration', admin],
         ])}
-        ${defRowHtml('Medarbejdere i skemaet', med || '<span class="muted">Ikke udfyldt</span>')}
       </table>
+      <ul class="plain">
+        <li>Direktør (Federico Orlandi) har det overordnede ansvar for driften, herunder ressourcer til KLS, udstyr, uddannelse og kontrolinstans, og for at Sikkerhedsstyrelsen straks underrettes ved ændringer i autorisationsforholdene.</li>
+        <li>Fagligt ansvarlig (Ole Christian Quitzau) har det faglige ansvar for alt autorisationskrævende arbejde og er tilknyttet virksomheden minimum 30 timer ugentligt. FA bemander opgaver, instruerer, fører tilsyn, godkender slutevalueringer og kan standse eller udskyde et arbejde.</li>
+        <li>KLS-ansvarlig (Ole Christian Quitzau) holder KLS opdateret, tilgængeligt og implementeret og står for den årlige ledelsesevaluering og opfølgning på ekstern efterprøvning.</li>
+        <li>Stedfortræder ved kortvarigt fravær (Federico Orlandi) dækker efter FA's anvisning. Slutevaluering og frigivelse udføres altid af FA. Ved fravær ud over 6 uger i træk underrettes Sikkerhedsstyrelsen straks.</li>
+      </ul>
     </section>
     <div class="split">
       <section class="card">
         <header class="card-h"><h2>Fagligt ansvarlig</h2></header>
         <ul class="plain">
-          <li>Ole Christian Quitzau, medejer. Tilknytning mindst 30 timer om ugen.</li>
-          <li>AMU 22907, bevis ${esc(COMPANY.amu22907)}.</li>
-          <li>AMU 22276, autorisationsprøve ${esc(COMPANY.amu22276)}.</li>
-          <li>${esc(COMPANY.faStatus)}</li>
+          <li>${esc(COMPANY.fa)}. Niveau ${esc(COMPANY.oleNiveau)}. ${esc(COMPANY.faTimer)}.</li>
+          <li>AMU 22907, bevis udstedt ${esc(COMPANY.amu22907)}.</li>
+          <li>AMU 22276, bevis udstedt ${esc(COMPANY.amu22276)}.</li>
           <li>Slutevaluering og frigivelse udføres af den fagligt ansvarlige.</li>
-          <li>Stedfortræder ved kort fravær: Federico Orlandi, AMU 22907${federicoDato ? `, bevis ${esc(federicoDato)}` : ', bevisdato mangler'}. Han er ikke godkendt fagligt ansvarlig.</li>
+          <li>Stedfortræder ved kort fravær: ${esc(COMPANY.stedfortraeder)}, direktør, AMU 22907, bevis ${esc(federicoDato)}, niveau ${esc(COMPANY.federicoNiveau)}. Slutevaluering og frigivelse udføres af FA.</li>
         </ul>
       </section>
       <section class="card">
@@ -66,67 +70,114 @@ export function renderVirksomhed(state) {
         <p>${linkHtml(COMPANY.kiWeb, 'www.byggekvalitet.dk')}</p>
         <table class="def">
           ${defRows([
+            ['Certificeringsaftale', COMPANY.kiAftale],
             ['Kontaktperson', svarTekst(19, state)],
-            ['Aftale', svarTekst(20, state)],
+            ['Aftale og forhåndsgodkendelse', svarTekst(20, state)],
           ])}
         </table>
-        <p class="note">Byggeriets Kvalitetskontrol A/S står på Sikkerhedsstyrelsens liste over godkendte kontrolinstanser med området nedrivning af asbest. Set 8.12.2026 ifølge KLS.</p>
+        <p class="note">Kontrolinstansen forestår forhåndsgodkendelse, endelig godkendelse senest 1 år efter autorisation og løbende efterprøvning mindst hvert 2. år. KLSA følger op på anmærkninger.</p>
       </section>
     </div>
     <section class="card">
       <header class="card-h"><h2>Gyldighedsområde</h2></header>
-      <p>Virksomheden søger autorisation til nedrivning af asbestholdigt materiale. Arbejdet udføres for private og offentlige bygherrer i hele Danmark.</p>
+      <p>KLS gælder for alt autorisationskrævende nedrivning af asbestholdigt materiale, herunder klargøring, rengøring og emballering af affald på arbejdsstedet. Arbejdet udføres i hele Danmark for private og offentlige bygherrer.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Opgavetype</th><th>Valg</th><th>Zenkos opgaver</th></tr></thead>
+          <thead><tr><th>Opgavetype</th><th>Omfang</th></tr></thead>
           <tbody>
-            <tr><td>Indvendig støvende asbestarbejde</td><td>Ja</td><td>Nedrivning af fliser og fliseklæb samt gulvbelægning (vinyl, lim, undergulv, afretningslag)</td></tr>
-            <tr><td>Indvendig mindre støvende asbestarbejde</td><td>Vurderes pr. sag</td><td>Indendørs arbejde planlægges som udgangspunkt som støvende</td></tr>
-            <tr><td>Udvendig støvende asbestarbejde</td><td>Ja</td><td>Tag: eternit bølgeplader og eternitskifer (skifer altid som støvende affald)</td></tr>
-            <tr><td>Udvendig mindre støvende asbestarbejde</td><td>Ja</td><td>Tag: hele bølgeplader, der tages ned uden at knække</td></tr>
-            <tr><td>Forsegling og vedligehold</td><td>Ikke omfattet</td><td></td></tr>
-            <tr><td>Rydning af brandtomt med asbest</td><td>Ikke omfattet</td><td></td></tr>
+            <tr><td>Indvendigt asbestarbejde</td><td>Nedrivning af asbestholdige fliser, fliseklæb samt gulvbelægning (vinyl, lim, undergulv og afretningslag). Alle indvendige opgaver planlægges som støvende asbestarbejde.</td></tr>
+            <tr><td>Udvendigt asbestarbejde</td><td>Nedtagning af asbestholdige tagplader (eternit bølgeplader og eternitskifer). Alle tagsager planlægges med åndedrætsværn, anmeldelse samt miljøvogn med bad og to omklædningsrum.</td></tr>
+            <tr><td>Ikke omfattet</td><td>Forsegling og vedligehold samt rydning af brandtomter.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">KLS'en fastlægger, at alle tagsager planlægges med åndedrætsværn, anmeldelse samt bad og to omklædningsrum, også når pladerne ikke knækker.</p>
     </section>
     <section class="card">
-      <header class="card-h"><h2>Kvalitet</h2></header>
-      <p>Zenko vil opfylde lovkrav, aftaler og fagets standarder. Ingen må udsættes for asbeststøv på grund af arbejdet. Negative tilbagemeldinger fra kunder følges op.</p>
+      <header class="card-h"><h2>Kvalitetspolitik og kvalitetsmål</h2></header>
+      <p>Zenko Danmark ApS leverer håndværksmæssigt korrekt arbejde uden at udsætte medarbejdere, kunder eller omgivelser for asbeststøv.</p>
       <ul class="plain">
-        <li>Hver autorisationskrævende opgave har dokumenteret tilsyn og slutevaluering (bilag 08).</li>
-        <li>Der er adgang til gældende regelgrundlag (bilag 02).</li>
-        <li>Fejl, som virksomheden har begået, udbedres uden unødig forsinkelse.</li>
+        <li>100 % overholdelse af gældende lovgivning, myndighedskrav og kundeaftaler.</li>
+        <li>Dokumenteret forundersøgelse, arbejdsplan, tilsyn og slutevaluering på samtlige sager.</li>
+        <li>Løbende opdatering af FA's og medarbejdernes faglige kompetencer.</li>
+        <li>Hurtig og effektiv udbedring samt læring ved enhver afvigelse eller reklamation.</li>
       </ul>
     </section>
     <section class="card">
-      <header class="card-h"><h2>Opbevaringstider i KLS</h2></header>
-      <p>Lovens minimum for KLS og dokumentation er 5 år. Længere tider er kursets og Zenkos eget valg.</p>
+      <header class="card-h"><h2>Styring af ledelsessystemet</h2></header>
+      <ul class="plain">
+        <li>KLSA styrer versions- og revisionsnumre. Lovgrundlaget i bilag 02 gennemgås mindst én gang årligt, herunder overgangen til BEK 1002 pr. 1. januar 2027.</li>
+        <li>FA registrerer kompetenceniveau 1 til 4 i bilag 03. Niveauet styrer instruktion og tilsyn.</li>
+        <li>Udstyr efterses efter leverandørens anvisning og mindst én gang årligt. Lejet udstyr kontrolleres før ibrugtagning. Defekt udstyr mærkes straks DEFEKT og tages ud af drift.</li>
+        <li>Ledelsens evaluering afholdes årligt i december med direktøren og FA/KLSA efter bilag 06. Der tages stikprøve af mindst to afsluttede sager.</li>
+        <li>Afvigelser, klager og anmærkninger skrives på bilag 07. FA fastlægger korrektion og korrigerende handling.</li>
+        <li>Indlejet arbejdskraft kræver skriftlig lejeaftale (bilag 09) før opstart. Underentreprenører må kun bruges, hvis de har egen asbestautorisation.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <header class="card-h"><h2>Sagsstyring</h2></header>
+      <ul class="plain">
+        <li>Forundersøgelse på bilag 01 og bilag 05. Ved tvivl udtager FA materialeprøver til akkrediteret laboratorium. Fliser og gulv: hvert lag. Tag: tagplader og loftrum. Resultaterne ligger på pladsen.</li>
+        <li>FA udarbejder sagsspecifik APV og arbejds- og rengøringsplan (bilag 11).</li>
+        <li>Arbejdet anmeldes til Arbejdstilsynet via Virk, så vidt muligt senest 3 dage før opstart. Intern kopi gemmes som bilag 10. Arbejdet starter først, når bygherrens kvittering for affaldsanmeldelse foreligger, og ved mere end 1 ton også kommunal tilladelse.</li>
+        <li>FA bemander ud fra bilag 03 og holder opstartsmøde. Medarbejderne kvitterer på bilag 08A (tag) eller bilag 08B (indvendigt). Tilsyn føres ved opstart, dagligt og ved ændringer.</li>
+        <li>Asbestaffald befugtes efter behov, emballeres i lukkede, mærkede asbestsække eller big bags, opbevares aflåst og bortskaffes efter kommunens anvisning.</li>
+        <li>Indvendig slutrengøring sker i to omgange med 24 timers drift af HEPA 13-luftrenser mellem hver omgang samt udluftning. Kvaliteten kontrolleres ved geltapeprøve eller luftmåling. Grænseværdi 0,003 fiber/cm³.</li>
+        <li>FA frigiver først området og tillader nedtagning af sluse og afskærmning, når kvalitetskontrollen er godkendt. Derefter udfyldes bilag 08, asbestprotokollen opdateres, og sagen arkiveres.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <header class="card-h"><h2>Udstyr og værnemidler</h2></header>
+      <p>Listen følger bilag 04. Supplerende bemærkning: udstyr mærket DEFEKT må ikke bruges.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Mappe</th><th>Tid</th><th>Grundlag</th></tr></thead>
+          <thead><tr><th>Type</th><th>Fabrikat / model</th><th>Ejes / lejes</th><th>Eftersyn og bemærkning</th></tr></thead>
           <tbody>
-            ${opbevaring.map((row) => `<tr><td>${esc(row[0])}</td><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}
+            ${UDSTYR.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card">
+      <header class="card-h"><h2>Kompetencer</h2></header>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Navn</th><th>Bevis</th><th>Niveau</th></tr></thead>
+          <tbody>
+            <tr><td>${esc(COMPANY.fa)} (FA)</td><td>AMU 22907, ${esc(COMPANY.amu22907)}. AMU 22276, ${esc(COMPANY.amu22276)}.</td><td>${esc(COMPANY.oleNiveau)} på indvendigt og udvendigt arbejde og på proces- og slutevaluering. Forsegling er ikke omfattet.</td></tr>
+            <tr><td>${esc(COMPANY.stedfortraeder)} (stedfortræder)</td><td>AMU 22907, ${esc(COMPANY.federicoAmu)}.</td><td>${esc(COMPANY.federicoNiveau)}. Arbejder efter instruktion. Tilsyn er nødvendigt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="plain compact">
+        <li>Niveau 4: fagligt ansvarlig. Kan planlægge og udføre selvstændigt uden instruktion og uden tilsyn.</li>
+        <li>Niveau 3: faglært med stor erfaring. Instruktion efter behov. Tilsyn kan være nødvendigt. Kan være stedfortræder for FA på arbejdsstedet.</li>
+        <li>Niveau 2: faglært med mindre erfaring. Arbejder efter instruktion. Tilsyn er nødvendigt.</li>
+        <li>Niveau 1: uden erfaring. Må ikke arbejde selvstændigt. Instruktion og tilsyn er nødvendigt.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <header class="card-h"><h2>Regelgrundlag</h2></header>
+      <p>KLSA gennemgår bilag 02 mindst én gang årligt. Udvalgte regler:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Regel</th><th>Emne</th><th>Status</th></tr></thead>
+          <tbody>
+            ${REGLER.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Paragraffer i sagsbilagene henviser til BEK 1328. Fra 1.1.2027 gælder BEK 1002, hvor numrene fra § 8 og frem er én lavere.</p>
+    </section>
+    <section class="card">
+      <header class="card-h"><h2>Opbevaringstider</h2></header>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Materiale</th><th>Tid</th></tr></thead>
+          <tbody>
+            ${OPBEVARING.map((row) => `<tr><td>${esc(row[0])}</td><td>${esc(row[1])}</td></tr>`).join('')}
           </tbody>
         </table>
       </div>
       <p class="note">Asbestprotokol og helbredsoplysninger gemmes adskilt fra KLS med begrænset adgang. De ligger ikke i denne portal.</p>
     </section>`;
 }
-
-const opbevaring = [
-  ['Dokumentation for autorisation og godkendelse af FA', 'Uendeligt', 'Zenkos valg'],
-  ['Gældende KLS inkl. bilag', '5 år', 'BEK 725 § 3, stk. 3'],
-  ['Udgået KLS inkl. bilag', '5 år', 'BEK 725 § 3, stk. 3'],
-  ['Sagsdokumentation (bilag 01, 05, 08, 08A, 08B, 10, 11)', '10 år', 'Minimum 5 år. 10 år er kursets valg'],
-  ['Afvigelsesbehandling (bilag 07)', '10 år', 'Minimum 5 år'],
-  ['Ledelsens evaluering (bilag 06)', '5 år', 'BEK 725 bilag 1, IV.4'],
-  ['Klager og reklamationer', '10 år', 'Kursets valg'],
-  ['Uddannelsesbeviser, kopi', '5 år', 'BEK 725 bilag 1, IV.1'],
-  ['Eftersyn og servicerapporter (bilag 04)', '5 år', 'Kursets valg'],
-  ['Rapporter fra kontrolinstansen', '5 år', 'BEK 725 bilag 1, IV.5.b'],
-  ['Lejeaftaler (bilag 09)', '5 år', 'BEK 725 bilag 1, IV.5.c'],
-  ['Asbestprotokol', 'Mindst 40 år efter udsættelsens ophør', 'BEK 1328 § 39, stk. 5. Fra 1.1.2027: BEK 1002 § 39, stk. 5'],
-  ['Lovgivnings- og vejledningsmateriale', 'Uendeligt', 'Kursets valg'],
-];

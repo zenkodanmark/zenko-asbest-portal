@@ -18,7 +18,7 @@ const ENUM = {
   federicoBestaaet: ['', 'ja', 'nej'],
   klsDele: ['', 'alle', 'delvist'],
   luftStatus: ['', 'ejes', 'lejes'],
-  sluseStatus: ['', 'ejes', 'bygger', 'lejes'],
+  sluseStatus: ['', 'ejes', 'bygger', 'lejes', 'opgave'],
   underlev: ['', 'nej', 'ja'],
   vaskeri: ['', 'nej', 'ja'],
   evalMaaned: ['', ...Array.from({ length: 12 }, (_, i) => String(i + 1))],

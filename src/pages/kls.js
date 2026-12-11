@@ -1,14 +1,14 @@
 import { GULE, MAANEDER, NIVEAU_KOLONNER, SEKTIONER } from '../model.js';
-import { areaInput, checkInput, esc, pdfHref, radioGroup, selectInput, textInput } from '../format.js';
+import { areaInput, checkInput, esc, klsPdfHref, radioGroup, selectInput, textInput } from '../format.js';
 
 const spoergsmaal = Object.fromEntries(GULE.map((felt) => [felt.nr, felt.spoergsmaal]));
 
 export function renderKls(state) {
   const k = state.kls;
   return `<header class="page-h">
-      <p class="eyebrow">Afsnit 3.1</p>
-      <h1>Udfyld KLS-data</h1>
-      <p>28 gule felter fra KLS version 0.3. Svarene gemmes i denne browser og kan eksporteres til JSON og CSV, så de kan lægges ind i næste udgave. <a href="${esc(pdfHref())}" target="_blank" rel="noopener">Se håndbogen (PDF)</a>.</p>
+      <p class="eyebrow">Stamdata</p>
+      <h1>KLS-data</h1>
+      <p>Stamdata fra KLS, gældende fra 11.12.2026. Svarene gemmes i denne browser og kan eksporteres til JSON og CSV. <a href="${esc(klsPdfHref())}" target="_blank" rel="noopener">Se KLS</a>.</p>
     </header>
     ${SEKTIONER.map((sektion) => `<section class="card" id="${esc(sektion.id)}">
       <header class="card-h">
@@ -75,7 +75,7 @@ function felt(nr, k) {
         <p class="note">Ansatte skal have adgang til helbredsundersøgelse før asbestarbejde og om nødvendigt mindst hvert 3. år. Portalen gemmer ikke diagnoser, CPR-nummer eller asbestprotokol.</p>`);
     case 11:
       return wrap(11, `<p class="help">${esc(spoergsmaal[11])}</p>
-        <p class="note">H-støvsugeren ejes af Zenko. Daglig kontrol af filter, slange og kontrolanordning. Ikke til vådt materiale.</p>
+        <p class="note">4 stk. Ronda H 200 Power ejes af Zenko. Daglig kontrol af filter, slange og kontrolanordning. Ikke til vådt materiale. Serienummer skrives, når det er registreret.</p>
         <div class="grid-2">
           ${textInput({ label: 'Fabrikat', bind: 'kls:hFabrikat', value: k.hFabrikat })}
           ${textInput({ label: 'Model', bind: 'kls:hModel', value: k.hModel })}
@@ -85,12 +85,12 @@ function felt(nr, k) {
     case 12:
       return wrap(12, `${radioGroup({ label: 'Luftrenser', bind: 'kls:luftStatus', value: k.luftStatus, options: [{ value: 'ejes', label: 'Ejes' }, { value: 'lejes', label: 'Lejes' }] })}
         <p class="help">${esc(spoergsmaal[12])}</p>
-        <p class="note">Undertryk og afkast til det fri. Kursusmaterialet, som KLS'en henviser til, anbefaler ca. 10 luftskift i timen.</p>
+        <p class="note">Miljøbox med HEPA 13 lejes til formålet. Kontrol ved modtagelse. Afkast til det fri.</p>
         ${areaInput({ label: 'Leverandør og model', bind: 'kls:luftTekst', value: k.luftTekst })}`);
     case 13:
-      return wrap(13, `${radioGroup({ label: 'Sluse og miljøvogn', bind: 'kls:sluseStatus', value: k.sluseStatus, options: [{ value: 'ejes', label: 'Ejes' }, { value: 'bygger', label: 'Bygger selv' }, { value: 'lejes', label: 'Lejes' }] })}
+      return wrap(13, `${radioGroup({ label: 'Sluse og miljøvogn', bind: 'kls:sluseStatus', value: k.sluseStatus, options: [{ value: 'opgave', label: 'Efter opgave' }, { value: 'ejes', label: 'Ejes' }, { value: 'lejes', label: 'Lejes' }, { value: 'bygger', label: 'Bygger selv' }] })}
         <p class="help">${esc(spoergsmaal[13])}</p>
-        <p class="note">3-kammerslusen skal være hel, tæt og med synligt undertryk. Miljøvognen har bad og to omklædningsrum i umiddelbar nærhed. Badet skal bruges.</p>
+        <p class="note">3-kammersluse AL 300 og Stork Asbestsluse (Stroxx). Miljøvogn med bad og to omklædningsrum. Rengjort efter seneste sag. Lejet udstyr kontrolleres før ibrugtagning.</p>
         ${areaInput({ label: 'Leverandør, eller hvordan den skaffes', bind: 'kls:sluseTekst', value: k.sluseTekst })}`);
     case 14:
       return wrap(14, areaInput({ label: 'Åndedrætsværn', help: spoergsmaal[14], bind: 'kls:aandedraet', value: k.aandedraet }));
@@ -100,7 +100,7 @@ function felt(nr, k) {
       return wrap(16, areaInput({ label: 'Stillads, lift og faldsikring', help: spoergsmaal[16], bind: 'kls:stillads', value: k.stillads }));
     case 17:
       return wrap(17, `${areaInput({ label: 'Serviceintervaller', help: spoergsmaal[17], bind: 'kls:service', value: k.service })}
-        <p class="note">KLS'en: udstyret efterses efter leverandørens anvisning og mindst én gang om året. Nyt eller lejet udstyr kontrolleres før brug. Defekt udstyr mærkes DEFEKT.</p>`);
+        <p class="note">Udstyret efterses efter leverandørens anvisning og mindst én gang årligt af den fagligt ansvarlige. Lejet udstyr kontrolleres for funktion og renhed før ibrugtagning. Defekt udstyr mærkes DEFEKT og tages ud af drift.</p>`);
     case 18:
       return wrap(18, `${selectInput({
         label: 'Måned',
@@ -109,7 +109,7 @@ function felt(nr, k) {
         value: k.evalMaaned,
         options: [{ value: '', label: 'Vælg måned' }, ...MAANEDER.map((navn, i) => ({ value: String(i + 1), label: navn.charAt(0).toUpperCase() + navn.slice(1) }))],
       })}
-        <p class="note">Ledelsens evaluering udføres mindst én gang om året, så KLS fortsat er egnet, effektivt og opdateret. Referatet skrives på bilag 06.</p>`);
+        <p class="note">Ledelsens evaluering afholdes årligt i december med direktøren og FA/KLSA. Referatet skrives på bilag 06.</p>`);
     case 19:
       return wrap(19, textInput({ label: 'Kontaktperson', help: spoergsmaal[19], bind: 'kls:kiKontakt', value: k.kiKontakt, placeholder: 'Navn, mail eller telefon' }));
     case 20:
@@ -136,15 +136,15 @@ function felt(nr, k) {
       return wrap(25, areaInput({ label: 'Emballage', help: spoergsmaal[25], bind: 'kls:emballage', value: k.emballage }));
     case 26:
       return wrap(26, `${areaInput({ label: 'Minimumsfrekvens', help: spoergsmaal[26], bind: 'kls:tilsyn', value: k.tilsyn })}
-        <p class="note">KLS'ens ramme er tilsyn ved opstart, den frekvens du skriver her, ekstra tilsyn ved ændringer eller hændelser, og slutevaluering ved afslutning.</p>`);
+        <p class="note">Tilsyn ved opstart, dagligt under udførelsen og ved ændringer eller uforudsete hændelser. Slutevaluering ved afslutning på bilag 08.</p>`);
     case 27:
       return wrap(27, `<p class="help">${esc(spoergsmaal[27])}</p>
         <p class="note">Niveauerne følger bilag 03. Forsegling og vedligehold er ikke omfattet. Niveauet styrer instruktion og tilsyn. Alle, der deltager i autorisationskrævende nedrivning, skal have gyldigt asbestbevis.</p>
         <ul class="plain compact">
-          <li>Niveau 4: planlægger og udfører selvstændigt, som fagligt ansvarlig.</li>
-          <li>Niveau 3: fornøden baggrund, kan arbejde uden tilsyn.</li>
-          <li>Niveau 2: begrænset baggrund, arbejder efter instruktion, tilsyn nødvendigt.</li>
-          <li>Niveau 1: uden erfaring, må ikke arbejde selvstændigt.</li>
+          <li>Niveau 4: fagligt ansvarlig. Planlægger og udfører selvstændigt uden instruktion og uden tilsyn.</li>
+          <li>Niveau 3: faglært med stor erfaring. Instruktion efter behov. Tilsyn kan være nødvendigt.</li>
+          <li>Niveau 2: faglært med mindre erfaring. Arbejder efter instruktion. Tilsyn er nødvendigt.</li>
+          <li>Niveau 1: uden erfaring. Må ikke arbejde selvstændigt.</li>
         </ul>
         <div class="table-wrap">
           <table class="levels">
@@ -166,7 +166,7 @@ function felt(nr, k) {
         <div data-show="vaskeri=ja" ${k.vaskeri === 'ja' ? '' : 'hidden'}>
           ${textInput({ label: 'Vaskeri', bind: 'kls:vaskeriNavn', value: k.vaskeriNavn })}
         </div>
-        <p class="note">Hvis genbrugstøj bruges, transporteres det i lukket, mærket emballage.</p>`);
+        <p class="note">I KLS er genbrugstøj ikke relevant. Arbejdstøjet kasseres efter hver arbejdsgang.</p>`);
     default:
       return '';
   }

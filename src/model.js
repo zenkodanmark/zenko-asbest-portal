@@ -8,23 +8,28 @@ export const COMPANY = {
   email: 'zenko.danmark@gmail.com',
   omraade: 'Hele Danmark',
   form: 'Anpartsselskab (ApS)',
-  aut: 'Tildeles af Sikkerhedsstyrelsen ved autorisation (søges)',
-  ejer: 'Ole Christian Quitzau',
-  direktor: 'Ole Christian Quitzau, medejer, direktør og produktionsansvarlig',
+  portal: 'https://zenkodanmark.github.io/zenko-asbest-portal/',
+  aut: 'Tildeles af Sikkerhedsstyrelsen ved autorisation',
+  direktor: 'Federico Orlandi',
   klsa: 'Ole Christian Quitzau',
   fa: 'Ole Christian Quitzau',
-  faStatus: 'Ikke godkendt endnu. Godkendelse ansøges hos Sikkerhedsstyrelsen efter bestået AMU 22276.',
-  amu22907: '03-12-2026',
-  amu22276: '08-12-2026',
+  faTimer: 'Minimum 30 timer ugentligt',
+  amu22907: '07.12.2026',
+  amu22276: '09.12.2026',
+  oleNiveau: '4',
   stedfortraeder: 'Federico Orlandi',
+  federicoAmu: '09.09.2026',
+  federicoNiveau: '2',
   kiNavn: 'Byggeriets Kvalitetskontrol A/S',
   kiAdresse: 'Ådalen 15, 6600 Vejen',
   kiTlf: '72 16 01 10',
   kiCvr: '25989287',
   kiWeb: 'https://www.byggekvalitet.dk',
-  version: '0.3',
-  dato: '8.12.2026',
-  status: 'Udkast. Ikke godkendt af ledelsen eller kontrolinstansen',
+  kiAftale: '11.12.2026',
+  version: 'KLS',
+  dato: '11.12.2026',
+  status: 'Gældende fra 11.12.2026',
+  grundlag: 'BEK 725 med ændring ved BEK 1312, BEK 723, BEK 1328 og Byggeriets Kvalitetskontrols KLS-krav',
 };
 
 export const MAANEDER = [
@@ -66,34 +71,34 @@ export const NIVEAU_KOLONNER = [
 ];
 
 export const GULE = [
-  { nr: 1, sektion: 'Virksomhed', label: 'Hjemmeside', spoergsmaal: 'Har Zenko en hjemmeside, der skal stå i KLS?' },
-  { nr: 2, sektion: 'Virksomhed', label: 'Typiske kunder', spoergsmaal: 'Hvem er jeres typiske kunder (private bygherrer, boligforeninger, hovedentreprenører, kommuner)?' },
-  { nr: 3, sektion: 'Organisation', label: 'Arbejdsleder eller formand', spoergsmaal: 'Har Zenko en arbejdsleder eller formand, der skal have delegeret beføjelser til tilsyn på pladsen? Hvis ja: navn og hvilke opgaver.' },
-  { nr: 4, sektion: 'Organisation', label: 'Medarbejdere og uddannelse', spoergsmaal: 'Hvilke medarbejdere skal kunne udføre asbestarbejde (navn, fag, fx tømrer eller arbejdsmand), og hvilke AMU-beviser (22907/22906) og datoer har de?' },
-  { nr: 5, sektion: 'Organisation', label: 'Administration', spoergsmaal: 'Er der en administrativ medarbejder eller bogholder, der skal stå i organisationsplanen? Hvis ja: navn.' },
-  { nr: 6, sektion: 'Organisation', label: 'Federico Orlandi, AMU 22907', spoergsmaal: 'Hvilken dato står på Federico Orlandis bevis for AMU 22907, og bestod han prøven? Kopi af beviset lægges i KLS.' },
-  { nr: 7, sektion: 'Opbevaring', label: 'Opbevaring af dokumenter', spoergsmaal: 'Hvor gemmer Zenko KLS og sagsdokumentation (fx OneDrive, Google Drive, Dalux, fysisk mappe)?' },
-  { nr: 8, sektion: 'Opbevaring', label: 'Backup', spoergsmaal: 'Hvordan tages der backup af de digitale dokumenter?' },
-  { nr: 9, sektion: 'Opbevaring', label: 'Dato for ibrugtagning af KLS', spoergsmaal: 'Fra hvilken dato er KLS taget i brug, og er der dele, som endnu ikke er i brug?' },
-  { nr: 10, sektion: 'Helbred', label: 'Helbredsundersøgelse', spoergsmaal: 'Hvor tilbyder Zenko helbredsundersøgelse til medarbejdere før asbestarbejde (navn på læge eller arbejdsmedicinsk klinik)?' },
-  { nr: 11, sektion: 'Udstyr', label: 'H-støvsuger', spoergsmaal: 'Hvilket fabrikat, model og serienummer har jeres H-støvsuger, og hvornår er filteret sidst skiftet eller den sidst efterset?' },
-  { nr: 12, sektion: 'Udstyr', label: 'Luftrenser', spoergsmaal: 'Luftrenser (miljøboks med HEPA-filter): ejer Zenko en, eller lejer I? Hvis leje: fra hvem?' },
-  { nr: 13, sektion: 'Udstyr', label: 'Sluse og miljøvogn', spoergsmaal: 'Sluse (3-kammersluse) og miljøvogn med bad og to omklædningsrum: ejer I, bygger I selv, eller lejer I? Fra hvem?' },
-  { nr: 14, sektion: 'Udstyr', label: 'Åndedrætsværn', spoergsmaal: 'Hvilke typer åndedrætsværn bruger I (fx turbomaske med P3-filter, luftforsynet), og hvem leverer filtre og service?' },
-  { nr: 15, sektion: 'Udstyr', label: 'Dragter, handsker og fodtøj', spoergsmaal: 'Hvilke engangsdragter (type 5/6), handsker og fodtøj bruger I, og hvor køber I dem?' },
-  { nr: 16, sektion: 'Udstyr', label: 'Stillads, lift og faldsikring', spoergsmaal: 'Ved tagarbejde: bruger I eget stillads/lift, eller lejer I? Hvem leverer?' },
-  { nr: 17, sektion: 'Udstyr', label: 'Serviceintervaller', spoergsmaal: 'Hvilke serviceintervaller vil I bruge for H-støvsuger, luftrenser og åndedrætsværn (fx efter leverandørens anvisning)?' },
-  { nr: 18, sektion: 'Ledelse', label: 'Måned for ledelsesevaluering', spoergsmaal: 'I hvilken måned vil du holde den årlige ledelsesevaluering af KLS?' },
-  { nr: 19, sektion: 'Kontrolinstans', label: 'Kontaktperson hos kontrolinstansen', spoergsmaal: 'Hvem er din kontaktperson hos Byggeriets Kvalitetskontrol A/S (navn, mail eller telefon)?' },
-  { nr: 20, sektion: 'Kontrolinstans', label: 'Aftale med kontrolinstansen', spoergsmaal: 'Hvornår blev aftalen med kontrolinstansen indgået, og er der aftalt dato for forhåndsgodkendelse?' },
-  { nr: 21, sektion: 'Underleverandører', label: 'Underleverandører og indlejet personale', spoergsmaal: 'Bruger Zenko underleverandører eller lejer I folk ind fra andre firmaer til asbestopgaver? Hvis ja: hvem?' },
-  { nr: 22, sektion: 'Prøver', label: 'Prøvetager', spoergsmaal: 'Udtager Zenko selv materialeprøver og geltapeprøver, eller gør bygherrens rådgiver/et eksternt firma det? Hvem hos jer?' },
-  { nr: 23, sektion: 'Prøver', label: 'Akkrediteret laboratorium', spoergsmaal: 'Hvilket akkrediteret laboratorium bruger Zenko til materialeprøver og geltapeprøver?' },
-  { nr: 24, sektion: 'Affald', label: 'Affaldstransportør og modtager', spoergsmaal: 'Hvem kører og modtager jeres asbestaffald (navn på transportør og modtageanlæg), eller anviser kommunen det fra sag til sag?' },
-  { nr: 25, sektion: 'Affald', label: 'Affaldsemballage', spoergsmaal: 'Hvilken emballage bruger I til asbestaffald (fx sække, big bags til tagplader, aflåst container), og hvem leverer den?' },
-  { nr: 26, sektion: 'Tilsyn', label: 'Tilsynsfrekvens', spoergsmaal: 'Hvor ofte vil du som minimum føre tilsyn på en asbestsag (fx ved opstart, dagligt på indendørs sager, mindst x gange om ugen på tagsager)?' },
-  { nr: 27, sektion: 'Organisation', label: 'Kompetenceniveau 1 til 4', spoergsmaal: 'Hvilket kompetenceniveau (1 til 4) vurderer du hver medarbejder til for tag (udvendig) og fliser/gulv (indvendig)?' },
-  { nr: 28, sektion: 'Udstyr', label: 'Vaskeri', spoergsmaal: 'Bruger I genbrugsarbejdstøj, der skal vaskes? Hvis ja: hvilket vaskeri?' },
+  { nr: 1, sektion: 'Virksomhed', label: 'Portal', spoergsmaal: 'Adressen på asbestportalen, som den står i KLS.' },
+  { nr: 2, sektion: 'Virksomhed', label: 'Typiske kunder', spoergsmaal: 'Private og offentlige bygherrer i hele Danmark.' },
+  { nr: 3, sektion: 'Organisation', label: 'Arbejdsleder eller formand', spoergsmaal: 'KLS har ingen særskilt arbejdsleder. Direktør, fagligt ansvarlig og KLS-ansvarlig står i afsnit 1.3.' },
+  { nr: 4, sektion: 'Organisation', label: 'Medarbejdere og uddannelse', spoergsmaal: 'Kun medarbejdere med gyldigt AMU 22907 bevis må udføre autorisationskrævende asbestarbejde. Bilag 03 viser de registrerede personer.' },
+  { nr: 5, sektion: 'Organisation', label: 'Administration', spoergsmaal: 'KLS nævner ingen administrativ medarbejder i organisationen.' },
+  { nr: 6, sektion: 'Organisation', label: 'Federico Orlandi, AMU 22907', spoergsmaal: 'Bevis udstedt 09.09.2026. Kopi af beviset lægges i KLS under bilag 03.' },
+  { nr: 7, sektion: 'Opbevaring', label: 'Opbevaring af dokumenter', spoergsmaal: 'KLS og skemaer ligger på asbestportalen med daglig backup på Microsoft OneDrive, mappen 99-ASBEST-BOT.' },
+  { nr: 8, sektion: 'Opbevaring', label: 'Backup', spoergsmaal: 'Daglig backup på Microsoft OneDrive, mappen 99-ASBEST-BOT.' },
+  { nr: 9, sektion: 'Opbevaring', label: 'Dato for ibrugtagning af KLS', spoergsmaal: 'KLS er gældende fra 11.12.2026.' },
+  { nr: 10, sektion: 'Helbred', label: 'Helbredsundersøgelse', spoergsmaal: 'Alle ansatte tilbydes helbredsundersøgelse før opstart og derefter mindst hvert 3. år. Protokol og helbredsoplysninger ligger ikke i portalen.' },
+  { nr: 11, sektion: 'Udstyr', label: 'H-støvsuger', spoergsmaal: 'Ronda H 200 Power, 4 stk. Ejes. Serienummer skrives her, når det er registreret ved eftersyn.' },
+  { nr: 12, sektion: 'Udstyr', label: 'Luftrenser', spoergsmaal: 'Miljøbox med HEPA 13 lejes til formålet. Kontrol ved modtagelse. Afkast til det fri.' },
+  { nr: 13, sektion: 'Udstyr', label: 'Sluse og miljøvogn', spoergsmaal: '3-kammersluse AL 300 og Stork Asbestsluse (Stroxx). Miljøvogn med bad og to omklædningsrum. Efter opgave.' },
+  { nr: 14, sektion: 'Udstyr', label: 'Åndedrætsværn', spoergsmaal: 'Helmaske: OX-ON Turboenhed TECMEN Air Kit Comfort med P3-filter. Daglig kontrol før brug.' },
+  { nr: 15, sektion: 'Udstyr', label: 'Dragter, handsker og fodtøj', spoergsmaal: 'Beskyttelsesdragt type 5/6: OS Worklife Safe 56. Kasseres som asbestaffald efter hver arbejdsgang.' },
+  { nr: 16, sektion: 'Udstyr', label: 'Stillads, lift og faldsikring', spoergsmaal: 'Stillads med telt-i-telt overdækning lejes til formålet efter opgave, sammen med materialetårn, minilæsser og langsomtgående dyksav.' },
+  { nr: 17, sektion: 'Udstyr', label: 'Serviceintervaller', spoergsmaal: 'Eftersyn efter leverandørens anvisning og mindst én gang årligt af den fagligt ansvarlige. Defekt udstyr mærkes DEFEKT.' },
+  { nr: 18, sektion: 'Ledelse', label: 'Måned for ledelsesevaluering', spoergsmaal: 'Ledelsens evaluering afholdes årligt i december med direktøren og FA/KLSA. Referat på bilag 06.' },
+  { nr: 19, sektion: 'Kontrolinstans', label: 'Kontaktperson hos kontrolinstansen', spoergsmaal: 'Byggeriets Kvalitetskontrol A/S er kontrolinstans. En navngiven kontaktperson står ikke i KLS.' },
+  { nr: 20, sektion: 'Kontrolinstans', label: 'Aftale med kontrolinstansen', spoergsmaal: 'Certificeringsaftalen er indgået 11.12.2026. Kontrolinstansen forestår forhåndsgodkendelse, endelig godkendelse senest 1 år efter autorisation og efterprøvning mindst hvert 2. år.' },
+  { nr: 21, sektion: 'Underleverandører', label: 'Underleverandører og indlejet personale', spoergsmaal: 'Arbejdet udføres som udgangspunkt med egne ansatte. Indleje kræver bilag 09. Underentreprenører skal have egen asbestautorisation.' },
+  { nr: 22, sektion: 'Prøver', label: 'Prøvetager', spoergsmaal: 'Ved tvivl udtager den fagligt ansvarlige materialeprøver. Fliser og gulv: hvert lag. Tag: tagplader og loftrum.' },
+  { nr: 23, sektion: 'Prøver', label: 'Akkrediteret laboratorium', spoergsmaal: 'Analysen udføres på et akkrediteret laboratorium. Laboratoriets navn vælges pr. sag.' },
+  { nr: 24, sektion: 'Affald', label: 'Affaldstransportør og modtager', spoergsmaal: 'Asbestaffald bortskaffes efter kommunens anvisning. Transportør og modtager står på den enkelte sag.' },
+  { nr: 25, sektion: 'Affald', label: 'Affaldsemballage', spoergsmaal: 'Egnede asbest big bags. Affald befugtes efter behov, lukkes, mærkes og opbevares aflåst.' },
+  { nr: 26, sektion: 'Tilsyn', label: 'Tilsynsfrekvens', spoergsmaal: 'Tilsyn ved opstart, dagligt under udførelsen og ved ændringer eller uforudsete hændelser. Bilag 08A for tag, bilag 08B for indvendigt arbejde.' },
+  { nr: 27, sektion: 'Organisation', label: 'Kompetenceniveau 1 til 4', spoergsmaal: 'Ole Christian Quitzau er niveau 4. Federico Orlandi er niveau 2. Forsegling og vedligehold er ikke omfattet.' },
+  { nr: 28, sektion: 'Udstyr', label: 'Vaskeri', spoergsmaal: 'Genbrugstøj er ikke relevant. Arbejdstøjet kasseres efter hver arbejdsgang.' },
 ];
 
 export const SEKTIONER = [
@@ -110,21 +115,62 @@ export const SEKTIONER = [
   { id: 'sec-tilsyn', titel: 'Tilsyn', nrs: [26] },
 ];
 
+function dok(id, nr, titel, kategori, opbevaring, grundlag, fil = false) {
+  return {
+    id, nr, titel, kategori, opbevaring, grundlag, fil,
+    version: 'KLS',
+    dato: '11.12.2026',
+    status: 'Gældende',
+  };
+}
+
 export const DOKUMENTER = [
-  { id: 'kls', nr: 'KLS', titel: 'Kvalitetshåndbog. KLS for asbestarbejde', kategori: 'Kvalitetshåndbog', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '5 år', grundlag: 'BEK 725 § 3, stk. 3', fil: true },
-  { id: 'b01', nr: 'Bilag 01', titel: 'Aftaleseddel', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Minimum 5 år. 10 år er kursets valg' },
-  { id: 'b02', nr: 'Bilag 02', titel: 'Regelgrundlag, asbestområdet', kategori: 'Styring', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: 'Med KLS, 5 år', grundlag: 'Lovstof: Zenkos valg, uden tidsgrænse' },
-  { id: 'b03', nr: 'Bilag 03', titel: 'Kompetenceskema, medarbejdere', kategori: 'Styring', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '5 år', grundlag: 'Uddannelsesbeviser, BEK 725 bilag 1, IV.1' },
-  { id: 'b04', nr: 'Bilag 04', titel: 'Hygiejneforanstaltninger og værnemidler', kategori: 'Styring', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '5 år', grundlag: 'Eftersyn og servicerapporter. Kursets valg' },
-  { id: 'b05', nr: 'Bilag 05', titel: 'Forundersøgelser og projektgennemgang', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Minimum 5 år. 10 år er kursets valg' },
-  { id: 'b06', nr: 'Bilag 06', titel: 'Ledelsens evaluering', kategori: 'Styring', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '5 år', grundlag: 'BEK 725 bilag 1, IV.4' },
-  { id: 'b07', nr: 'Bilag 07', titel: 'Afvigelsesrapport', kategori: 'Styring', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Minimum 5 år' },
-  { id: 'b08', nr: 'Bilag 08', titel: 'Proces- og slutevaluering, asbestarbejde', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Minimum 5 år. 10 år er kursets valg' },
-  { id: 'b08a', nr: 'Bilag 08A', titel: 'Tilsynsskema, tag (eternit bølgeplader og eternitskifer)', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Zenkos tillæg. Samme tid som bilag 08' },
-  { id: 'b08b', nr: 'Bilag 08B', titel: 'Tilsynsskema, fliser, fliseklæb og gulvbelægning', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Zenkos tillæg. Samme tid som bilag 08' },
-  { id: 'b09', nr: 'Bilag 09', titel: 'Lejeaftale, indlejet arbejdskraft', kategori: 'Styring', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '5 år', grundlag: 'BEK 725 bilag 1, IV.5.c' },
-  { id: 'b10', nr: 'Bilag 10', titel: 'Anmeldelse af asbestarbejde til AT (intern kopi)', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Minimum 5 år. 10 år er kursets valg' },
-  { id: 'b11', nr: 'Bilag 11', titel: 'Arbejdsplan for asbestarbejdet og rengøringen', kategori: 'Sagsbilag', version: '0.3', dato: '8.12.2026', status: 'Udkast', opbevaring: '10 år', grundlag: 'Minimum 5 år. 10 år er kursets valg' },
+  dok('kls', 'KLS', 'Kvalitetshåndbog for asbestarbejde', 'Kvalitetshåndbog', 'Minimum 5 år', 'BEK 725 med ændring ved BEK 1312', true),
+  dok('b01', 'Bilag 01', 'Aftaleseddel', 'Sagsbilag', '10 år', 'Sagsdokumentation'),
+  dok('b02', 'Bilag 02', 'Regelgrundlag, asbestområdet', 'Styring', 'Minimum 5 år', 'Gennemgås mindst én gang årligt'),
+  dok('b03', 'Bilag 03', 'Kompetenceskema, medarbejdere', 'Styring', 'Minimum 5 år', 'Uddannelsesbeviser'),
+  dok('b04', 'Bilag 04', 'Hygiejneforanstaltninger og værnemidler', 'Styring', 'Minimum 5 år', 'Udstyrseftersyn'),
+  dok('b05', 'Bilag 05', 'Forundersøgelser og projektgennemgang', 'Sagsbilag', '10 år', 'Sagsdokumentation'),
+  dok('b06', 'Bilag 06', 'Ledelsens evaluering', 'Styring', 'Minimum 5 år', 'Årlig evaluering i december'),
+  dok('b07', 'Bilag 07', 'Afvigelsesrapport', 'Styring', '10 år', 'Afvigelser og klager'),
+  dok('b08', 'Bilag 08', 'Proces- og slutevaluering, asbestarbejde', 'Sagsbilag', '10 år', 'Sagsdokumentation'),
+  dok('b08a', 'Bilag 08A', 'Tilsynsskema, tag (eternit bølgeplader og eternitskifer)', 'Sagsbilag', '10 år', 'Sagsdokumentation, samme tid som bilag 08'),
+  dok('b08b', 'Bilag 08B', 'Tilsynsskema, fliser, fliseklæb og gulvbelægning', 'Sagsbilag', '10 år', 'Sagsdokumentation, samme tid som bilag 08'),
+  dok('b09', 'Bilag 09', 'Lejeaftale, indlejet arbejdskraft', 'Styring', 'Minimum 5 år', 'Lejeaftaler, BEK 723 § 18'),
+  dok('b10', 'Bilag 10', 'Anmeldelse af asbestarbejde til AT (intern kopi)', 'Sagsbilag', '10 år', 'Sagsdokumentation'),
+  dok('b11', 'Bilag 11', 'Arbejdsplan for asbestarbejdet og rengøringen', 'Sagsbilag', '10 år', 'Sagsdokumentation'),
+];
+
+export const UDSTYR = [
+  ['H-støvsuger, filter klasse H', 'Ronda H 200 Power, 4 stk.', 'Ejes', 'Eftersyn efter leverandørens anvisning og mindst én gang om året. Daglig kontrol af filter, slange og kontrolanordning. Ikke til vådt materiale.'],
+  ['Luftrenser / miljøboks HEPA 13', 'Miljøbox', 'Lejes til formålet', 'Kontrol ved modtagelse. Afkast til det fri.'],
+  ['3-kammersluse', '3-kammersluse AL 300 og Stork Asbestsluse (Stroxx)', 'Efter opgave', 'Rengjort efter seneste sag.'],
+  ['Miljøvogn (bad og 2 omklædningsrum)', 'Miljøvogn', 'Efter opgave', 'Bruges på tagsager og hvor KLS kræver bad og to omklædningsrum.'],
+  ['Åndedrætsværn', 'Helmaske: OX-ON Turboenhed TECMEN Air Kit Comfort med P3-filter', 'Daglig kontrol før brug', 'Daglig inspektion af turboenhed og P3-filter.'],
+  ['Engangsdragter type 5/6, handsker, fodtøj', 'OS Worklife Safe 56 beskyttelsesdragt, hvid', 'Forbrug', 'Kasseres som asbestaffald efter hver arbejdsgang.'],
+  ['Affaldsemballage og asbesttape', 'Egnede asbest big bags', 'Forbrug', 'Lukkede og mærkede. Opbevares aflåst.'],
+  ['Stillads / lift (tag)', 'Stillads med komplet telt-i-telt overdækning, materialetårn til nedkraning af big bags, minilæsser med lukket hus og filterindsugning, langsomtgående dyksav', 'Lejes til formålet efter opgave', ''],
+  ['Vaskeri (genbrugstøj)', 'Ikke relevant', 'Ikke relevant', 'Arbejdstøjet kasseres efter hver arbejdsgang.'],
+];
+
+export const OPBEVARING = [
+  ['Gældende og udgået KLS', 'Minimum 5 år'],
+  ['Uddannelsesbeviser', 'Minimum 5 år'],
+  ['Udstyrseftersyn', 'Minimum 5 år'],
+  ['Lejeaftaler', 'Minimum 5 år'],
+  ['Ledelsens evaluering', 'Minimum 5 år'],
+  ['Rapporter fra kontrolinstansen', 'Minimum 5 år'],
+  ['Sagsdokumentation (bilag 01, 05, 08, 08A, 08B, 10 og 11)', '10 år'],
+  ['Afvigelser (bilag 07) og klager', '10 år'],
+  ['Asbestprotokol og helbredsoplysninger', 'Mindst 40 år efter udsættelsens ophør, fortroligt og adskilt fra KLS'],
+];
+
+export const REGLER = [
+  ['BEK nr. 1328 af 19.11.2025', 'Asbest i arbejdsmiljøet', 'Gælder til 31.12.2026'],
+  ['BEK nr. 1002 af 12.11.2026', 'Asbest i arbejdsmiljøet', 'Gælder fra 1.1.2027'],
+  ['BEK nr. 723 af 12.6.2024', 'Autorisation og godkendelse af fagligt ansvarlige', 'Gældende'],
+  ['BEK nr. 725 af 12.6.2024 med ændring ved BEK nr. 1312 af 18.11.2025', 'Kvalitetsledelsessystemer for autoriserede virksomheder', 'Nyt bilag 1 fra 21.12.2025'],
+  ['BEK nr. 613 af 29.6.2026', 'Grænseværdi for asbest, 0,003 fiber/cm³', 'Gældende'],
 ];
 
 const DOC_IDS = new Set(DOKUMENTER.map((d) => d.id));
@@ -139,64 +185,64 @@ function defaultMedarbejdere() {
       id: 'ole',
       fast: true,
       navn: 'Ole Christian Quitzau',
-      stilling: 'Medejer, direktør og produktionsansvarlig. Fagligt ansvarlig.',
-      bevis: 'AMU 22907 (bevis 03-12-2026). AMU 22276 (prøve 08-12-2026).',
-      niveauer: tomNiveauer(),
+      stilling: 'Fagligt ansvarlig og KLS-ansvarlig',
+      bevis: 'AMU 22907 (bevis udstedt 07.12.2026). AMU 22276 (bevis udstedt 09.12.2026).',
+      niveauer: { indv: '4', indvMindre: '4', udv: '4', udvMindre: '4', kls: '4' },
     },
     {
       id: 'federico',
       fast: true,
       navn: 'Federico Orlandi',
-      stilling: 'Stedfortræder',
-      bevis: 'AMU 22907',
-      niveauer: tomNiveauer(),
+      stilling: 'Direktør og stedfortræder',
+      bevis: 'AMU 22907 (bevis udstedt 09.09.2026).',
+      niveauer: { indv: '2', indvMindre: '2', udv: '2', udvMindre: '2', kls: '2' },
     },
   ];
 }
 
 function defaultKls() {
   return {
-    hjemmeside: '',
-    typiskeKunder: '',
-    arbejdsleder: '',
+    hjemmeside: COMPANY.portal,
+    typiskeKunder: 'Private og offentlige bygherrer i hele Danmark.',
+    arbejdsleder: 'ingen',
     arbejdslederNavn: '',
     arbejdslederOpgaver: '',
-    admin: '',
+    admin: 'ingen',
     adminNavn: '',
-    medarbejdereKomplet: '',
-    federicoDato: '',
-    federicoBestaaet: '',
-    opbevaring: '',
-    backup: '',
-    klsStart: '',
-    klsDele: '',
+    medarbejdereKomplet: 'ja',
+    federicoDato: '2026-09-09',
+    federicoBestaaet: 'ja',
+    opbevaring: 'Elektronisk på virksomhedens asbestportal med daglig backup på Microsoft OneDrive, mappen 99-ASBEST-BOT. Systemet er tilgængeligt for alle medarbejdere, Sikkerhedsstyrelsen og kontrolinstansen.',
+    backup: 'Daglig backup på Microsoft OneDrive, mappen 99-ASBEST-BOT.',
+    klsStart: '2026-12-11',
+    klsDele: 'alle',
     klsDeleTekst: '',
-    helbred: '',
-    hFabrikat: '',
-    hModel: '',
+    helbred: 'Alle ansatte tilbydes helbredsundersøgelse før opstart af asbestarbejde og derefter mindst hvert 3. år. Asbestprotokol og helbredsoplysninger opbevares fortroligt og adskilt fra KLS i mindst 40 år efter udsættelsens ophør.',
+    hFabrikat: 'Ronda',
+    hModel: 'H 200 Power, 4 stk.',
     hSerie: '',
-    hEftersyn: '',
-    luftStatus: '',
-    luftTekst: '',
-    sluseStatus: '',
-    sluseTekst: '',
-    aandedraet: '',
-    dragter: '',
-    stillads: '',
-    service: '',
-    evalMaaned: '',
-    kiKontakt: '',
-    kiAftale: '',
+    hEftersyn: 'Eftersyn efter leverandørens anvisning og mindst én gang om året. Daglig kontrol af filter, slange og kontrolanordning.',
+    luftStatus: 'lejes',
+    luftTekst: 'Miljøbox, HEPA 13. Lejes til formålet. Kontrol ved modtagelse. Afkast til det fri.',
+    sluseStatus: 'opgave',
+    sluseTekst: '3-kammersluse AL 300 og Stork Asbestsluse (Stroxx). Miljøvogn med bad og to omklædningsrum. Efter opgave. Rengjort efter seneste sag.',
+    aandedraet: 'Helmaske: OX-ON Turboenhed TECMEN Air Kit Comfort med P3-filter. Daglig kontrol af turboenhed og P3-filter før brug.',
+    dragter: 'Beskyttelsesdragt type 5/6: OS Worklife Safe 56, hvid. Forbrug. Kasseres som asbestaffald efter hver arbejdsgang.',
+    stillads: 'Stillads med komplet telt-i-telt overdækning, materialetårn til nedkraning af big bags, minilæsser med lukket hus og filterindsugning samt langsomtgående dyksav. Lejes til formålet efter opgave.',
+    service: 'Udstyret efterses efter leverandørens anvisning og mindst én gang årligt af den fagligt ansvarlige. Lejet udstyr kontrolleres for funktion og renhed før ibrugtagning. Defekt udstyr mærkes straks DEFEKT og tages ud af drift.',
+    evalMaaned: '12',
+    kiKontakt: 'Ikke navngivet i KLS.',
+    kiAftale: '2026-12-11',
     kiForhaand: '',
-    kiForhaandIkke: false,
-    underlev: '',
+    kiForhaandIkke: true,
+    underlev: 'nej',
     underlevHvem: '',
-    proevetager: '',
-    laboratorium: '',
-    affaldNavn: '',
-    emballage: '',
-    tilsyn: '',
-    vaskeri: '',
+    proevetager: 'Ved tvivl udtager den fagligt ansvarlige materialeprøver til analyse på akkrediteret laboratorium. Fliser og gulv: hvert lag. Tag: tagplader og loftrum.',
+    laboratorium: 'Akkrediteret laboratorium. Navnet vælges pr. sag.',
+    affaldNavn: 'Asbestaffald bortskaffes efter kommunens anvisning. Transportør og modtageanlæg fremgår af den enkelte sag.',
+    emballage: 'Egnede asbest big bags. Affald befugtes efter behov, emballeres i lukkede, mærkede asbestsække eller big bags og opbevares aflåst.',
+    tilsyn: 'Den fagligt ansvarlige fører tilsyn ved opstart, dagligt under udførelsen samt ved ændringer eller uforudsete hændelser. Tilsyn dokumenteres på bilag 08A for tag og bilag 08B for indvendigt arbejde.',
+    vaskeri: 'nej',
     vaskeriNavn: '',
     medarbejdere: defaultMedarbejdere(),
   };
@@ -204,7 +250,7 @@ function defaultKls() {
 
 export function defaultState() {
   return {
-    schema: 1,
+    schema: 2,
     kls: defaultKls(),
     sager: [],
     dokumentLinks: {},
@@ -414,25 +460,32 @@ export function normalizeSag(raw) {
 export function normalize(raw) {
   const base = defaultState();
   if (!raw || typeof raw !== 'object') return base;
+  const migrate = raw.schema !== 2;
   const kls = defaultKls();
   const rawKls = raw.kls && typeof raw.kls === 'object' ? raw.kls : {};
-  for (const key of Object.keys(kls)) {
-    if (key === 'medarbejdere') continue;
-    if (key === 'kiForhaandIkke') {
-      kls.kiForhaandIkke = rawKls.kiForhaandIkke === true;
-      continue;
+  if (!migrate) {
+    for (const key of Object.keys(kls)) {
+      if (key === 'medarbejdere') continue;
+      if (key === 'kiForhaandIkke') {
+        kls.kiForhaandIkke = rawKls.kiForhaandIkke === true;
+        continue;
+      }
+      if (typeof rawKls[key] === 'string') kls[key] = rawKls[key];
     }
-    if (typeof rawKls[key] === 'string') kls[key] = rawKls[key];
   }
   const incoming = Array.isArray(rawKls.medarbejdere) ? rawKls.medarbejdere : [];
-  const oleRaw = incoming.find((m) => m?.id === 'ole');
-  const fedRaw = incoming.find((m) => m?.id === 'federico');
   const extras = incoming.filter((m) => m && m.id !== 'ole' && m.id !== 'federico').map((m) => normalizeMed(m));
-  kls.medarbejdere = [
-    normalizeMed(oleRaw, base.kls.medarbejdere[0]),
-    normalizeMed(fedRaw, base.kls.medarbejdere[1]),
-    ...extras,
-  ];
+  if (migrate) {
+    kls.medarbejdere = [...defaultMedarbejdere(), ...extras];
+  } else {
+    const oleRaw = incoming.find((m) => m?.id === 'ole');
+    const fedRaw = incoming.find((m) => m?.id === 'federico');
+    kls.medarbejdere = [
+      normalizeMed(oleRaw, base.kls.medarbejdere[0]),
+      normalizeMed(fedRaw, base.kls.medarbejdere[1]),
+      ...extras,
+    ];
+  }
   kls.medarbejdere[0].fast = true;
   kls.medarbejdere[1].fast = true;
   const sager = Array.isArray(raw.sager) ? raw.sager.map(normalizeSag).filter(Boolean) : [];
@@ -443,7 +496,7 @@ export function normalize(raw) {
     }
   }
   return {
-    schema: 1,
+    schema: 2,
     kls,
     sager,
     dokumentLinks,
@@ -476,9 +529,9 @@ export function isFilled(nr, state) {
     case 9:
       return t(k.klsStart) !== '' && (k.klsDele === 'alle' || (k.klsDele === 'delvist' && t(k.klsDeleTekst) !== ''));
     case 10: return t(k.helbred) !== '';
-    case 11: return t(k.hFabrikat) !== '' && t(k.hModel) !== '' && t(k.hSerie) !== '' && t(k.hEftersyn) !== '';
+    case 11: return t(k.hFabrikat) !== '' && t(k.hModel) !== '' && t(k.hEftersyn) !== '';
     case 12: return (k.luftStatus === 'ejes' || k.luftStatus === 'lejes') && t(k.luftTekst) !== '';
-    case 13: return (k.sluseStatus === 'ejes' || k.sluseStatus === 'bygger' || k.sluseStatus === 'lejes') && t(k.sluseTekst) !== '';
+    case 13: return (k.sluseStatus === 'ejes' || k.sluseStatus === 'bygger' || k.sluseStatus === 'lejes' || k.sluseStatus === 'opgave') && t(k.sluseTekst) !== '';
     case 14: return t(k.aandedraet) !== '';
     case 15: return t(k.dragter) !== '';
     case 16: return t(k.stillads) !== '';
@@ -509,7 +562,7 @@ export function visDato(iso) {
   if (!iso) return '';
   const [y, m, d] = String(iso).split('-');
   if (!y || !m || !d || y.length < 4) return String(iso);
-  return `${Number(d)}.${Number(m)}.${y}`;
+  return `${String(Number(d)).padStart(2, '0')}.${String(Number(m)).padStart(2, '0')}.${y}`;
 }
 
 export function visTid(iso) {
@@ -591,7 +644,7 @@ export function svarTekst(nr, state) {
       return [aftale && `Aftale ${aftale}`, forhaand].filter(Boolean).join('. ');
     }
     case 21:
-      if (k.underlev === 'nej') return 'Nej';
+      if (k.underlev === 'nej') return 'Som udgangspunkt egne ansatte. Indleje kræver skriftlig lejeaftale (bilag 09). Underentreprenører kun med egen asbestautorisation.';
       if (k.underlev === 'ja') return `Ja. ${t(k.underlevHvem)}`.trim();
       return '';
     case 22: return t(k.proevetager);
@@ -606,7 +659,7 @@ export function svarTekst(nr, state) {
         return `${t(m.navn) || 'Uden navn'}: ${dele.join(', ')}`;
       }).join(' | ');
     case 28:
-      if (k.vaskeri === 'nej') return 'Nej, genbrugsarbejdstøj bruges ikke';
+      if (k.vaskeri === 'nej') return 'Ikke relevant. Arbejdstøjet kasseres efter hver arbejdsgang.';
       if (k.vaskeri === 'ja') return `Ja. ${t(k.vaskeriNavn)}`.trim();
       return '';
     default: return '';
@@ -623,6 +676,7 @@ function labelSluse(v) {
   if (v === 'ejes') return 'Ejes';
   if (v === 'bygger') return 'Bygger selv';
   if (v === 'lejes') return 'Lejes';
+  if (v === 'opgave') return 'Efter opgave';
   return '';
 }
 
@@ -679,10 +733,10 @@ export function sagerCsv(state) {
 export function exportPayload(state) {
   return {
     app: 'zenko-asbest-portal',
-    schema: 1,
+    schema: 2,
     virksomhed: 'Zenko Danmark ApS',
     cvr: '42285757',
-    klsVersion: '0.3',
+    klsVersion: 'KLS',
     eksporteret: new Date().toISOString(),
     kls: state.kls,
     sager: state.sager,

@@ -15,7 +15,7 @@ import { load, resetStore, save, STORAGE_KEY } from './store.js';
 const NAV = [
   ['dashboard', '#/', 'Overblik', iconHome],
   ['virksomhed', '#/virksomhed', 'Virksomhed', iconBuilding],
-  ['kls', '#/kls', 'Udfyld KLS', iconEdit],
+  ['kls', '#/kls', 'KLS-data', iconEdit],
   ['sager', '#/sager', 'Sager', iconFolder],
   ['dokumenter', '#/dokumenter', 'Dokumenter', iconFile],
   ['kontrol', '#/kontrol', 'Kontrolinstans', iconEye],
@@ -65,7 +65,7 @@ function parseRoute() {
   const hash = location.hash || '#/';
   if (hash === '#/' || hash === '#') return { page: 'dashboard', title: 'Overblik', render: renderDashboard };
   if (hash === '#/virksomhed') return { page: 'virksomhed', title: 'Virksomhed', render: renderVirksomhed };
-  if (hash === '#/kls') return { page: 'kls', title: 'Udfyld KLS', render: renderKls };
+  if (hash === '#/kls') return { page: 'kls', title: 'KLS-data', render: renderKls };
   if (hash === '#/sager') return { page: 'sager', title: 'Sager', render: renderSager };
   if (hash === '#/sager/ny') return { page: 'sager', title: 'Opret sag', render: renderNySag };
   let match = hash.match(/^#\/sager\/([^/]+)\/([a-z]+)$/);
@@ -507,8 +507,8 @@ function frameHtml() {
         ${NAV.map(([id, href, label, draw]) => `<a href="${href}" data-nav="${id}">${draw()}<span>${label}</span>${id === 'kls' ? `<em id="nav-aabne" class="count"${aabne === 0 ? ' hidden' : ''}>${aabne}</em>` : ''}</a>`).join('')}
       </nav>
       <div class="side-foot">
-        <p>Version 0.3 udkast<br>8.12.2026</p>
-        <p>Udkast, ikke rigtig sikkerhed.</p>
+        <p>KLS<br>11.12.2026</p>
+        <p>Kodeordet er ikke rigtig sikkerhed.</p>
         <button type="button" data-action="logout">Log ud</button>
       </div>
     </aside>
@@ -564,11 +564,11 @@ function gateHtml() {
       <p class="kicker">Kvalitetshåndbog | Asbest</p>
       <h1>Kvalitetsledelsessystem for asbestarbejde</h1>
       <p>Zenko Danmark ApS<br>CVR 42285757</p>
-      <p class="gate-sub">Udkast af 8.12.2026. Ikke godkendt af ledelsen eller kontrolinstansen.</p>
+      <p class="gate-sub">KLS, gældende fra 11.12.2026. Kontrolinstans: Byggeriets Kvalitetskontrol A/S.</p>
     </section>
     <section class="gate-panel">
       ${form}
-      <p class="fine">Udkast, ikke rigtig sikkerhed. GitHub Pages er offentligt, og kodeordet beskytter ikke data mod nogen, der læser sidens kode.</p>
+      <p class="fine">Kodeordet er ikke rigtig sikkerhed. GitHub Pages er offentligt, og kodeordet beskytter ikke data mod nogen, der læser sidens kode.</p>
     </section>
   </div>`;
 }

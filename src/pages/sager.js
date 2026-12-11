@@ -193,13 +193,13 @@ function aftale(sag, b) {
         { value: 'ingen', label: 'Sikkerhedsstillelse ikke aftalt' },
       ],
     })}
-    <p class="note">Ved uenighed kan forbrugeren klage til Byggeriets Ankenævn, H.C. Andersens Boulevard 18, 1553 København V. Adressen står i kursets skabelon.</p>`;
+    <p class="note">Ved uenighed kan forbrugeren klage til Byggeriets Ankenævn, H.C. Andersens Boulevard 18, 1553 København V.</p>`;
 }
 
 function anmeldelse(sag, b) {
   const a = sag.an;
   return `<h2>Bilag 10. Anmeldelse til Arbejdstilsynet</h2>
-    <p class="note">Intern kopi og tjekliste. Anmeldelsen sendes digitalt via Virk, før arbejdet begynder, så vidt muligt senest 3 dage før. Skemaet erstatter ikke anmeldelsen. Skriv ikke CPR-nummer.</p>
+    <p class="note">Intern kopi og tjekliste. Anmeldelsen sendes digitalt via Virk, før arbejdet begynder, så vidt muligt senest 3 dage før. Skemaet erstatter ikke anmeldelsen (BEK 1328 § 11 og § 12, fra 1.1.2027 BEK 1002 § 10 og § 11). Skriv ikke CPR-nummer.</p>
     <table class="def">
       <tr><th>1. Virksomhed, adresse og telefon</th><td>${esc(COMPANY.navn)}, ${esc(COMPANY.adresse)}, ${esc(COMPANY.postnr)} ${esc(COMPANY.by)}, tlf. ${esc(COMPANY.telefon)}</td></tr>
     </table>
@@ -227,13 +227,13 @@ function anmeldelse(sag, b) {
       ${textInput({ label: 'Navn', bind: `${b}:an:navn`, value: a.navn })}
       ${textInput({ label: 'Dato', bind: `${b}:an:dato`, value: a.dato, type: 'date' })}
     </div>
-    <p class="note">Ny anmeldelse ved ændringer, der kan give væsentligt øget udsættelse. Anmeldelsen skal være tilgængelig for de ansatte på pladsen.</p>`;
+    <p class="note">Ny anmeldelse ved ændringer (BEK 1328 § 11, stk. 3). Anmeldelsen skal være tilgængelig for de ansatte på pladsen.</p>`;
 }
 
 function affald(sag, b, state) {
   const standard = [state.kls.affaldNavn, state.kls.emballage].filter(Boolean).join('. ');
   return `<h2>Affaldsanmeldelse til kommunen</h2>
-    <p class="note">KLS v0.3: affaldsreglerne er ikke læst som kilde og skal kontrolleres. Her registreres det, håndbogen allerede beder om. Zenko beder bygherren om kvittering og starter ikke, før den foreligger.</p>
+    <p class="note">Arbejdet starter først, når bygherrens kvittering for affaldsanmeldelse foreligger. Ved mere end 1 ton skal kommunal tilladelse også foreligge. Affald befugtes efter behov, emballeres i lukkede, mærkede asbestsække eller big bags, opbevares aflåst og bortskaffes efter kommunens anvisning.</p>
     ${standard ? `<p class="note">Fra KLS-data: ${esc(standard)}</p>` : ''}
     ${radioGroup({
       label: 'Affald anmeldt til kommunen af bygherren',
@@ -264,7 +264,7 @@ function forundersogelse(sag, b) {
 function arbejdsplan(sag, b) {
   const p = sag.plan;
   return `<h2>Bilag 11. Arbejdsplan</h2>
-    <p class="note">Planen laves før nedrivning og ligger på pladsen. Anmeldelse til Arbejdstilsynet sker før start, så vidt muligt senest 3 dage før. Undtagelser i § 11, stk. 2 bruges ikke ved Zenkos opgavetyper.</p>
+    <p class="note">Planen bygger på BEK 1328 § 13 (fra 1.1.2027: BEK 1002 § 12). Den laves før nedrivning og ligger på pladsen. Undtagelser i § 11, stk. 2 bruges ikke ved Zenkos opgavetyper.</p>
     ${areaInput({ label: 'Arbejdssted (adresse og områder)', bind: `${b}:plan:arbejdssted`, value: p.arbejdssted })}
     ${areaInput({ label: 'Arbejdets art (tag, fliser eller gulv, materialer)', bind: `${b}:plan:art`, value: p.art })}
     ${areaInput({ label: 'Arbejdets omfang (mængde og tid)', bind: `${b}:plan:omfang`, value: p.omfang })}
@@ -378,7 +378,7 @@ function afvKort(sag, row, index, b) {
 
 function frigivelse(sag, b) {
   return `<h2>Frigivelse</h2>
-    <p class="note">Først når kvalitetskontrollen er i orden, frigiver den fagligt ansvarlige området, og sluse og afskærmning fjernes. Er resultatet ikke i orden, gentages rengøringen.</p>
+    <p class="note">Den fagligt ansvarlige frigiver først arbejdsområdet og tillader nedtagning af sluse og afskærmning, når kvalitetskontrollen er godkendt. Indvendigt: to hovedrengøringer med mindst 24 timers HEPA 13-luftrenser mellem hver samt udluftning. Kontrol ved geltapeprøve eller luftmåling, grænseværdi 0,003 fiber/cm³.</p>
     <div class="grid-2">
       ${textInput({ label: 'Dato', bind: `${b}:fri:dato`, value: sag.fri.dato, type: 'date' })}
       ${textInput({ label: 'Tidspunkt', bind: `${b}:fri:tid`, value: sag.fri.tid })}
@@ -391,7 +391,7 @@ function frigivelse(sag, b) {
       options: [{ value: 'ja', label: 'Ja' }, { value: 'nej', label: 'Nej' }],
     })}
     ${radioGroup({
-      label: 'Rengøring gentaget',
+      label: 'Anden hovedrengøring udført (indvendigt)',
       bind: `${b}:fri:gentaget`,
       value: sag.fri.gentaget,
       options: [{ value: 'ja', label: 'Ja' }, { value: 'nej', label: 'Nej' }],
