@@ -1,11 +1,10 @@
 import { BILAG_05, BILAG_08 } from '../checklists.js';
 import {
-  COMPANY, DOKUMENTER, checkCount, fieldStats, safeUrl, STATUS_LABEL, TYPE_KORT, svarTekst, visDato, visTid,
+  COMPANY, DOKUMENTER, checkCount, safeUrl, STATUS_LABEL, TYPE_KORT, svarTekst, visDato, visTid,
 } from '../model.js';
 import { esc, klsDocxHref, klsPdfHref, linkHtml } from '../format.js';
 
 export function renderKontrol(state) {
-  const stats = fieldStats(state);
   const now = visTid(new Date().toISOString());
   return `<article class="kontrol">
     <header class="cover">
@@ -26,8 +25,6 @@ export function renderKontrol(state) {
     <section class="card">
       <header class="card-h"><h2>Status</h2></header>
       <div class="stats compact">
-        <div class="stat"><span>Stamdata udfyldt</span><strong>${stats.udfyldt}</strong><small>af ${stats.iAlt}</small></div>
-        <div class="stat"><span>Tomme felter</span><strong>${stats.aabne}</strong><small>KLS-data</small></div>
         <div class="stat"><span>Sager</span><strong>${state.sager.length}</strong><small>i denne browser</small></div>
         <div class="stat"><span>FA</span><strong>Niveau ${esc(COMPANY.oleNiveau)}</strong><small>${esc(COMPANY.fa)}</small></div>
       </div>
@@ -40,22 +37,6 @@ export function renderKontrol(state) {
         <tr><th>Aftale</th><td>${esc(svarTekst(20, state) || 'Ikke udfyldt')}</td></tr>
         <tr><th>Udskrevet</th><td>${esc(now)}</td></tr>
       </table>
-    </section>
-    <section class="card">
-      <header class="card-h"><h2>KLS-stamdata</h2></header>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Nr.</th><th>Felt</th><th>Status</th><th>Svar</th></tr></thead>
-          <tbody>
-            ${stats.felter.map((felt) => `<tr>
-              <td>${felt.nr}</td>
-              <td>${esc(felt.label)}</td>
-              <td>${felt.udfyldt ? '<span class="badge badge-ok">Udfyldt</span>' : '<span class="badge badge-draft">Åben</span>'}</td>
-              <td>${esc(svarTekst(felt.nr, state) || 'Ikke udfyldt')}</td>
-            </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
     </section>
     <section class="card">
       <header class="card-h"><h2>Dokumenter</h2></header>

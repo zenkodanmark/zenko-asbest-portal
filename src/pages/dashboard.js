@@ -1,9 +1,7 @@
-import { COMPANY, fieldStats, naesteEvaluering, STATUS_LABEL, TYPE_KORT, visDato } from '../model.js';
+import { COMPANY, naesteEvaluering, STATUS_LABEL, TYPE_KORT, visDato } from '../model.js';
 import { demoPlakatHref, demoSagHref, esc, klsDocxHref, klsPdfHref } from '../format.js';
 
 export function renderDashboard(state) {
-  const stats = fieldStats(state);
-  const pct = Math.round((stats.udfyldt / stats.iAlt) * 100);
   const evalPlan = naesteEvaluering(state.kls.evalMaaned);
   const sager = [...state.sager].sort((a, b) => String(b.oprettet).localeCompare(String(a.oprettet))).slice(0, 5);
   const udenAnmeldelse = state.sager.filter((sag) => sag.status !== 'oprettet' && !sag.an?.virkDato);
@@ -11,12 +9,7 @@ export function renderDashboard(state) {
 
   const opgaver = [];
   opgaver.push({ href: '#/dokumenter', titel: 'KLS er gældende', tekst: `Håndbogen gælder fra ${COMPANY.dato}. Certificeringsaftalen med ${COMPANY.kiNavn} er indgået ${COMPANY.kiAftale}.` });
-  if (stats.aabne > 0) {
-    opgaver.push({ href: '#/kls', titel: `${stats.aabne} stamdatafelter er tomme`, tekst: 'Felterne hører til KLS og skal stemme med håndbogen.' });
-  }
-  if (!evalPlan) {
-    opgaver.push({ href: '#/kls', titel: 'Vælg måned for den årlige ledelsesevaluering', tekst: 'Ledelsens evaluering afholdes årligt i december.' });
-  } else {
+  if (evalPlan) {
     opgaver.push({ href: '#/kontrol', titel: `Ledelsesevaluering: ${evalPlan.maaned} ${evalPlan.aar}`, tekst: 'Direktør og FA/KLSA gennemgår bilag 06. KLSA skriver referatet.' });
   }
   if (udenAnmeldelse.length) {
@@ -35,10 +28,6 @@ export function renderDashboard(state) {
         <span class="badge badge-navy">${esc(COMPANY.dato)}</span>
       </div>
       <p class="hero-note">${esc(COMPANY.status)}. Kontrolinstans: ${esc(COMPANY.kiNavn)}.</p>
-      <div class="progress" aria-label="Udfyldte stamdatafelter">
-        <div class="progress-row"><span>${stats.udfyldt} af ${stats.iAlt} stamdatafelter udfyldt</span><span>${pct}%</span></div>
-        <div class="bar"><span style="width:${pct}%"></span></div>
-      </div>
       <p class="hero-links"><a href="${esc(klsPdfHref())}" target="_blank" rel="noopener">Se KLS</a> · <a href="${esc(klsDocxHref())}" download>Hent KLS</a></p>
     </section>
     <section class="card card-demo">
@@ -47,8 +36,6 @@ export function renderDashboard(state) {
       <p class="hero-links"><a href="${esc(demoSagHref())}">Åbn demosag</a> · <a href="${esc(demoPlakatHref())}">A4-plakat</a></p>
     </section>
     <div class="stats">
-      <a class="stat" href="#/kls"><span>Tomme felter</span><strong>${stats.aabne}</strong><small>af ${stats.iAlt} stamdatafelter</small></a>
-      <a class="stat" href="#/kls"><span>Udfyldt</span><strong>${stats.udfyldt}</strong><small>KLS-stamdata i denne browser</small></a>
       <a class="stat" href="#/sager"><span>Sager</span><strong>${state.sager.length}</strong><small>asbestsager i portalen</small></a>
       <a class="stat" href="#/dokumenter"><span>Dokumenter</span><strong>14</strong><small>KLS og bilag 01 til 11</small></a>
     </div>
@@ -62,7 +49,6 @@ export function renderDashboard(state) {
       <section class="card">
         <header class="card-h"><h2>Genveje</h2></header>
         <div class="shortcuts">
-          <a href="#/kls">KLS-data</a>
           <a href="#/sager/ny">Opret sag</a>
           <a href="#/dokumenter">Dokumentbibliotek</a>
           <a href="#/kontrol">Visning til kontrolinstans</a>
@@ -84,8 +70,7 @@ export function renderDashboard(state) {
           </tr>`).join('')}
         </tbody>
       </table></div>`}
-    </section>
-    <p class="fine">Data gemmes kun i denne browser, indtil du eksporterer dem. Portalen sender ikke noget til en server.</p>`;
+    </section>`;
 }
 
 function periode(sag) {

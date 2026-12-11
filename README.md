@@ -12,7 +12,7 @@ Adresse: https://zenkodanmark.github.io/zenko-asbest-portal/
 
 - Overblik over KLS, sager og kommende opgaver.
 - Virksomhed, organisation, udstyr, kompetencer og opbevaringstider, som de står i KLS.
-- Stamdata, der kan ajourføres i browseren.
+- Kompetencelisten under Virksomhed kan ajourføres i browseren.
 - Sager med anmeldelse til Arbejdstilsynet, affald, tjeklister, tilsyn, slutevaluering og frigivelse.
 - Dokumentbibliotek for KLS og bilag 01 til 11, herunder 08A og 08B. Håndbogen kan ses som PDF og hentes som Word-fil.
 - Skrivebeskyttet visning til kontrolinstansen, egnet til print.
