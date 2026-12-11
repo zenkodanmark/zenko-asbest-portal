@@ -1,5 +1,5 @@
 import { COMPANY, OPBEVARING, REGLER, UDSTYR, svarTekst, visDato } from '../model.js';
-import { defRows, esc, linkHtml } from '../format.js';
+import { defRows, esc, linkHtml, textInput } from '../format.js';
 
 export function renderVirksomhed(state) {
   const k = state.kls;
@@ -12,7 +12,7 @@ export function renderVirksomhed(state) {
   return `<header class="page-h">
       <p class="eyebrow">Organisation</p>
       <h1>Virksomhed og organisation</h1>
-      <p>Oplysningerne følger KLS, gældende fra ${esc(COMPANY.dato)}. Stamdata kan rettes under KLS-data.</p>
+      <p>Oplysningerne følger KLS, gældende fra ${esc(COMPANY.dato)}.</p>
     </header>
     <section class="card">
       <header class="card-h"><h2>Virksomhedens data</h2></header>
@@ -31,10 +31,9 @@ export function renderVirksomhed(state) {
           ['Grundlag', COMPANY.grundlag],
         ])}
       </table>
-      <p class="note">Data skal stemme med CVR og med afgørelsen om autorisation. CPR-nummer skrives ikke her.</p>
     </section>
     <section class="card">
-      <header class="card-h"><h2>Organisation</h2><a href="#/kls">KLS-data</a></header>
+      <header class="card-h"><h2>Organisation</h2></header>
       <table class="def">
         ${defRows([
           ['Direktør', COMPANY.direktor],
@@ -145,6 +144,7 @@ export function renderVirksomhed(state) {
           <tbody>
             <tr><td>${esc(COMPANY.fa)} (FA)</td><td>AMU 22907, ${esc(COMPANY.amu22907)}. AMU 22276, ${esc(COMPANY.amu22276)}.</td><td>${esc(COMPANY.oleNiveau)} på indvendigt og udvendigt arbejde og på proces- og slutevaluering. Forsegling er ikke omfattet.</td></tr>
             <tr><td>${esc(COMPANY.stedfortraeder)} (stedfortræder)</td><td>AMU 22907, ${esc(COMPANY.federicoAmu)}.</td><td>${esc(COMPANY.federicoNiveau)}. Arbejder efter instruktion. Tilsyn er nødvendigt.</td></tr>
+            ${(k.medarbejdere || []).filter((m) => m.id !== 'ole' && m.id !== 'federico').map((m) => `<tr><td>${esc(m.navn || 'Ny medarbejder')}</td><td>${esc([m.stilling, m.bevis].filter(Boolean).join('. '))}</td><td></td></tr>`).join('')}
           </tbody>
         </table>
       </div>
@@ -154,6 +154,7 @@ export function renderVirksomhed(state) {
         <li>Niveau 2: faglært med mindre erfaring. Arbejder efter instruktion. Tilsyn er nødvendigt.</li>
         <li>Niveau 1: uden erfaring. Må ikke arbejde selvstændigt. Instruktion og tilsyn er nødvendigt.</li>
       </ul>
+      ${medarbejderliste(k)}
     </section>
     <section class="card">
       <header class="card-h"><h2>Regelgrundlag</h2></header>
@@ -180,4 +181,28 @@ export function renderVirksomhed(state) {
       </div>
       <p class="note">Asbestprotokol og helbredsoplysninger gemmes adskilt fra KLS med begrænset adgang. De ligger ikke i denne portal.</p>
     </section>`;
+}
+
+function medarbejderliste(k) {
+  const ekstra = (k.medarbejdere || []).filter((m) => m.id !== 'ole' && m.id !== 'federico');
+  return `<div id="medarbejdere">
+      <h3 class="check-h">Tilføj medarbejder</h3>
+      <p class="help">Bilag 03. Nye medarbejdere kommer med på kompetencelisten.</p>
+      ${ekstra.length ? `<div class="people">${ekstra.map((m) => person(m)).join('')}</div>` : ''}
+      <div class="row-actions noprint">
+        <button type="button" class="btn btn-ghost" data-action="add-med">Tilføj medarbejder</button>
+      </div>
+    </div>`;
+}
+
+function person(m) {
+  return `<article class="person">
+    <header>
+      <strong>${esc(m.navn || 'Ny medarbejder')}</strong>
+      <button type="button" class="btn btn-danger noprint" data-action="del-med" data-id="${esc(m.id)}">Fjern</button>
+    </header>
+    ${textInput({ label: 'Navn', bind: `med:${m.id}:navn`, value: m.navn })}
+    ${textInput({ label: 'Stilling eller fag', bind: `med:${m.id}:stilling`, value: m.stilling })}
+    ${textInput({ label: 'AMU-bevis og dato', bind: `med:${m.id}:bevis`, value: m.bevis, placeholder: 'Fx AMU 22907, dato' })}
+  </article>`;
 }

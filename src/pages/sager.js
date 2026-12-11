@@ -234,7 +234,7 @@ function affald(sag, b, state) {
   const standard = [state.kls.affaldNavn, state.kls.emballage].filter(Boolean).join('. ');
   return `<h2>Affaldsanmeldelse til kommunen</h2>
     <p class="note">Arbejdet starter først, når bygherrens kvittering for affaldsanmeldelse foreligger. Ved mere end 1 ton skal kommunal tilladelse også foreligge. Affald befugtes efter behov, emballeres i lukkede, mærkede asbestsække eller big bags, opbevares aflåst og bortskaffes efter kommunens anvisning.</p>
-    ${standard ? `<p class="note">Fra KLS-data: ${esc(standard)}</p>` : ''}
+    ${standard ? `<p class="note">${esc(standard)}</p>` : ''}
     ${radioGroup({
       label: 'Affald anmeldt til kommunen af bygherren',
       bind: `${b}:aff:anmeldt`,

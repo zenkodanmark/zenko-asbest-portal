@@ -2,20 +2,18 @@ import { GATE_KEY, clearPassword, hasPassword, passwordMatches, savePassword } f
 import { applyBind } from './bind.js';
 import { renderDashboard } from './pages/dashboard.js';
 import { renderDokumenter } from './pages/dokumenter.js';
-import { renderKls } from './pages/kls.js';
 import { renderKontrol } from './pages/kontrol.js';
 import { renderNySag, renderSag, renderSager } from './pages/sager.js';
 import { renderVirksomhed } from './pages/virksomhed.js';
 import {
-  exportPayload, fieldStats, isFilled, normalize, sagsnrForslag, skemaForType, tomAfvigelse, tomSag, tomTilsyn,
-  klsCsv, sagerCsv, visTid, TYPER,
+  exportPayload, isFilled, normalize, sagsnrForslag, skemaForType, tomAfvigelse, tomSag, tomTilsyn,
+  sagerCsv, TYPER,
 } from './model.js';
 import { load, resetStore, save, STORAGE_KEY } from './store.js';
 
 const NAV = [
   ['dashboard', '#/', 'Overblik', iconHome],
   ['virksomhed', '#/virksomhed', 'Virksomhed', iconBuilding],
-  ['kls', '#/kls', 'KLS-data', iconEdit],
   ['sager', '#/sager', 'Sager', iconFolder],
   ['dokumenter', '#/dokumenter', 'Dokumenter', iconFile],
   ['kontrol', '#/kontrol', 'Kontrolinstans', iconEye],
@@ -65,7 +63,6 @@ function parseRoute() {
   const hash = location.hash || '#/';
   if (hash === '#/' || hash === '#') return { page: 'dashboard', title: 'Overblik', render: renderDashboard };
   if (hash === '#/virksomhed') return { page: 'virksomhed', title: 'Virksomhed', render: renderVirksomhed };
-  if (hash === '#/kls') return { page: 'kls', title: 'KLS-data', render: renderKls };
   if (hash === '#/sager') return { page: 'sager', title: 'Sager', render: renderSager };
   if (hash === '#/sager/ny') return { page: 'sager', title: 'Opret sag', render: renderNySag };
   let match = hash.match(/^#\/sager\/([^/]+)\/([a-z]+)$/);
@@ -129,18 +126,10 @@ function paint(state) {
     el.textContent = `${done} af ${nrs.length}`;
     el.className = `badge ${done === nrs.length ? 'badge-ok' : 'badge-draft'}`;
   });
-  const badge = document.getElementById('nav-aabne');
-  if (badge) {
-    const { aabne } = fieldStats(state);
-    badge.textContent = String(aabne);
-    badge.hidden = aabne === 0;
-  }
   document.querySelectorAll('[data-show]').forEach((el) => {
     const [key, value] = el.dataset.show.split('=');
     el.hidden = state.kls[key] !== value;
   });
-  const saved = document.getElementById('saved-label');
-  if (saved) saved.textContent = state.meta?.updatedAt ? `Gemt ${visTid(state.meta.updatedAt)}` : 'Gemmes i denne browser';
 }
 
 function commit(el) {
@@ -279,7 +268,6 @@ function onClick(event) {
   if (action === 'reset-kodeord') resetKodeord();
   if (action === 'print') window.print();
   if (action === 'export-json') exportJson();
-  if (action === 'export-csv-kls') exportText(`zenko-kls-felter-${stamp()}.csv`, klsCsv(load()), 'text/csv;charset=utf-8');
   if (action === 'export-csv-sager') exportText(`zenko-sager-${stamp()}.csv`, sagerCsv(load()), 'text/csv;charset=utf-8');
   if (action === 'import') document.getElementById('import-file')?.click();
   if (action === 'reset') resetData();
@@ -313,12 +301,12 @@ document.addEventListener('change', async (event) => {
     return;
   }
   if (!parsed || typeof parsed !== 'object' || !parsed.kls || !Array.isArray(parsed.sager)) {
-    toast('Filen mangler KLS-data eller sager.');
+    toast('Filen mangler de forventede data eller sager.');
     return;
   }
   const current = load();
   const hasData = Boolean(current.meta?.updatedAt || current.sager.length);
-  if (hasData && !window.confirm('Import erstatter KLS-data, sager og dokumentlinks i denne browser.')) return;
+  if (hasData && !window.confirm('Import erstatter sager og dokumentlinks i denne browser.')) return;
   const next = normalize(parsed);
   const result = save(next);
   if (!result.ok) {
@@ -347,7 +335,7 @@ function exportText(filename, content, type) {
 }
 
 function resetKodeord() {
-  const ok = window.confirm('Nulstil kodeordet i denne browser? KLS-data, sager og dokumentlinks bliver liggende. Derefter kan du vælge et nyt kodeord.');
+  const ok = window.confirm('Nulstil kodeordet i denne browser? Sager og dokumentlinks bliver liggende. Derefter kan du vælge et nyt kodeord.');
   if (!ok) return;
   try {
     clearPassword();
@@ -361,7 +349,7 @@ function resetKodeord() {
 }
 
 function resetData() {
-  if (!window.confirm('Nulstil sletter KLS-data, sager og dokumentlinks i denne browser. Kodeordet bliver. Eksportér først, hvis du skal bruge dataene.')) return;
+  if (!window.confirm('Nulstil sletter sager og dokumentlinks i denne browser. Kodeordet bliver. Eksportér først, hvis du skal bruge dataene.')) return;
   resetStore();
   toast('Data i denne browser er nulstillet.');
   renderView({ focus: false });
@@ -495,7 +483,6 @@ function stamp() {
 }
 
 function frameHtml() {
-  const { aabne } = fieldStats(load());
   return `<a class="skip" href="#indhold">Til indhold</a>
   <div class="app">
     <aside class="sidebar">
@@ -504,11 +491,10 @@ function frameHtml() {
         <span><strong>Zenko</strong><small>Asbestportal</small></span>
       </a>
       <nav aria-label="Hovedmenu">
-        ${NAV.map(([id, href, label, draw]) => `<a href="${href}" data-nav="${id}">${draw()}<span>${label}</span>${id === 'kls' ? `<em id="nav-aabne" class="count"${aabne === 0 ? ' hidden' : ''}>${aabne}</em>` : ''}</a>`).join('')}
+        ${NAV.map(([id, href, label, draw]) => `<a href="${href}" data-nav="${id}">${draw()}<span>${label}</span></a>`).join('')}
       </nav>
       <div class="side-foot">
         <p>KLS<br>11.12.2026</p>
-        <p>Kodeordet er ikke rigtig sikkerhed.</p>
         <button type="button" data-action="logout">Log ud</button>
       </div>
     </aside>
@@ -517,12 +503,10 @@ function frameHtml() {
       <header class="topbar">
         <button type="button" class="icon-btn" data-action="nav" aria-label="Åbn menu" aria-expanded="false">${iconMenu()}</button>
         <p class="top-kicker">Zenko Danmark ApS</p>
-        <p id="saved-label" class="saved">Gemmes i denne browser</p>
         <details class="menu">
           <summary>Data</summary>
           <div class="menu-panel">
             <button type="button" data-action="export-json">Eksporter JSON</button>
-            <button type="button" data-action="export-csv-kls">Eksporter CSV, KLS-felter</button>
             <button type="button" data-action="export-csv-sager">Eksporter CSV, sager</button>
             <button type="button" data-action="import">Importer JSON</button>
             <button type="button" data-action="reset">Nulstil denne browser</button>
@@ -558,7 +542,7 @@ function gateHtml() {
         <p id="gate-fejl" class="form-fejl" role="alert"></p>
       </form>
       <button type="button" class="btn-text" data-action="reset-kodeord">Glemt kodeord / nulstil</button>
-      <p class="fine">Nulstil fjerner kun kodeordet. KLS-data, sager og dokumentlinks bliver liggende.</p>`;
+      <p class="fine">Nulstil fjerner kun kodeordet. Sager og dokumentlinks bliver liggende.</p>`;
   return `<div class="gate">
     <section class="gate-hero">
       <p class="kicker">Kvalitetshåndbog | Asbest</p>
@@ -568,7 +552,6 @@ function gateHtml() {
     </section>
     <section class="gate-panel">
       ${form}
-      <p class="fine">Kodeordet er ikke rigtig sikkerhed. GitHub Pages er offentligt, og kodeordet beskytter ikke data mod nogen, der læser sidens kode.</p>
     </section>
   </div>`;
 }
@@ -578,7 +561,6 @@ function svg(path) {
 }
 function iconHome() { return svg('M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z'); }
 function iconBuilding() { return svg('M4 20h16M6 20V6h8v14M14 10h4v10M9 9h2M9 13h2'); }
-function iconEdit() { return svg('M4 20h4l10-10-4-4L4 16zM12 6l4 4'); }
 function iconFolder() { return svg('M3 7h6l2 2h10v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z'); }
 function iconFile() { return svg('M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v6h6'); }
 function iconEye() { return svg('M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'); }
