@@ -5,7 +5,7 @@ import jsQR from 'jsqr';
 import { applyBind } from '../src/bind.js';
 import { BILAG_05, BILAG_08, BILAG_08A, BILAG_08B } from '../src/checklists.js';
 import {
-  DOKUMENTER, GULE, NIVEAU_KOLONNER, SEKTIONER, defaultState, fieldStats, isFilled,
+  COMPANY, DOKUMENTER, GULE, NIVEAU_KOLONNER, SEKTIONER, UDSTYR, defaultState, fieldStats, isFilled,
   klsCsv, normalize, safeUrl, sagerCsv, svarTekst, tomSag,
 } from '../src/model.js';
 
@@ -22,8 +22,19 @@ const state = defaultState();
 const stats = fieldStats(state);
 assert.equal(GULE.length, 28, '28 felter');
 assert.equal(stats.iAlt, 28, 'tælling');
-assert.equal(stats.aabne, 28, 'alle åbne i udgangspunktet');
-assert.equal(stats.udfyldt, 0, 'ingen udfyldt');
+assert.equal(stats.aabne, 0, 'stamdata fra KLS');
+assert.equal(stats.udfyldt, 28, 'alle udfyldt');
+assert.equal(state.schema, 2, 'schema');
+assert.equal(COMPANY.direktor, 'Federico Orlandi', 'direktør');
+assert.equal(COMPANY.fa, 'Ole Christian Quitzau', 'FA');
+assert.equal(COMPANY.klsa, 'Ole Christian Quitzau', 'KLSA');
+assert.equal(COMPANY.dato, '11.12.2026', 'ikraft');
+assert.equal(COMPANY.kiAftale, '11.12.2026', 'aftaledato');
+assert.equal(state.kls.medarbejdere[0].niveauer.udv, '4', 'Ole niveau 4');
+assert.equal(state.kls.medarbejdere[1].niveauer.indv, '2', 'Federico niveau 2');
+assert.equal(state.kls.federicoDato, '2026-09-09', 'Federico bevis');
+assert.equal(UDSTYR[0][1].includes('Ronda H 200 Power'), true, 'støvsuger');
+assert.equal(DOKUMENTER.every((dok) => dok.status === 'Gældende' && dok.version === 'KLS' && dok.dato === '11.12.2026'), true, 'bilag');
 
 const nrs = SEKTIONER.flatMap((sektion) => sektion.nrs);
 assert.equal(nrs.length, 28, 'sektioner dækker 28');
@@ -31,7 +42,7 @@ assert.equal([...nrs].sort((a, b) => a - b).join(','), Array.from({ length: 28 }
 
 assert.ok(applyBind(state, 'kls:hjemmeside', 'Ingen'), 'hjemmeside');
 assert.equal(isFilled(1, state), true, 'felt 1');
-assert.equal(fieldStats(state).aabne, 27, '27 åbne');
+assert.equal(fieldStats(state).aabne, 0, 'stadig udfyldt');
 
 assert.ok(applyBind(state, 'kls:arbejdsleder', 'ja'));
 assert.equal(isFilled(3, state), false, 'navn mangler');
@@ -48,10 +59,11 @@ for (const person of state.kls.medarbejdere) {
   for (const [col] of NIVEAU_KOLONNER) applyBind(state, `med:${person.id}:niveau:${col}`, '3');
 }
 assert.equal(isFilled(27, state), true, 'felt 27');
-assert.equal(isFilled(4, state), false, 'listen er ikke bekræftet');
-applyBind(state, 'kls:medarbejdereKomplet', 'ja');
+assert.equal(isFilled(4, state), true, 'listen er komplet');
+applyBind(state, 'kls:federicoDato', '');
 assert.equal(isFilled(4, state), false, 'Federico mangler dato');
-applyBind(state, 'kls:federicoDato', '2026-12-01');
+assert.equal(isFilled(6, state), false, 'felt 6 tomt');
+applyBind(state, 'kls:federicoDato', '2026-09-09');
 applyBind(state, 'kls:federicoBestaaet', 'ja');
 assert.equal(isFilled(6, state), true, 'felt 6');
 assert.equal(isFilled(4, state), true, 'felt 4');
@@ -67,10 +79,24 @@ assert.equal(applyBind(state, 'doc:b01', 'javascript:alert(1)'), true, 'link gem
 assert.equal(safeUrl('javascript:alert(1)'), '', 'farligt link vises ikke');
 assert.ok(safeUrl('https://example.com/a').startsWith('https://'), 'https link');
 
-const roundtrip = normalize(JSON.parse(JSON.stringify({ kls: state.kls, sager: state.sager, dokumentLinks: state.dokumentLinks })));
+const roundtrip = normalize(JSON.parse(JSON.stringify({ schema: 2, kls: state.kls, sager: state.sager, dokumentLinks: state.dokumentLinks })));
 assert.equal(roundtrip.sager[0].adresse, 'Eksempelvej 1', 'import bevarer sag');
 assert.equal(roundtrip.kls.medarbejdere[0].id, 'ole', 'Ole bevares');
 assert.equal(roundtrip.kls.hjemmeside, 'Ingen', 'felt bevares');
+const migrated = normalize({
+  schema: 1,
+  kls: {
+    hjemmeside: 'gammel',
+    federicoDato: '',
+    medarbejdere: [{ id: 'ole', niveauer: { indv: '1' } }, { id: 'ekstra', navn: 'Ekstra' }],
+  },
+  sager: [{ id: 's1', adresse: 'Bevares 2' }],
+});
+assert.equal(migrated.schema, 2, 'migration schema');
+assert.equal(migrated.kls.hjemmeside, COMPANY.portal, 'migration stamdata');
+assert.equal(migrated.kls.medarbejdere[0].niveauer.indv, '4', 'Ole efter migration');
+assert.equal(migrated.kls.medarbejdere[2].navn, 'Ekstra', 'ekstra medarbejder');
+assert.equal(migrated.sager[0].adresse, 'Bevares 2', 'sag bevares ved migration');
 
 const csv = klsCsv(state);
 assert.ok(csv.charCodeAt(0) === 0xfeff, 'BOM');
@@ -100,6 +126,19 @@ for (const file of files) {
   const text = await readFile(file, 'utf8');
   if (text.includes('\u2013') || text.includes('\u2014') || text.includes('\u2212')) bad.push(file);
   if (/\b\d{6}-\d{4}\b/.test(text)) bad.push(`${file} cpr-mønster`);
+  const low = text.toLowerCase();
+  const forbudt = [
+    'ud' + 'kast',
+    'kursus' + 'materiale',
+    'kursets ' + 'skabelon',
+    'rev. ' + '0.3',
+    'rev. ' + 'b',
+    'version ' + '0.3',
+    'v' + '0.3',
+  ];
+  for (const ord of forbudt) {
+    if (low.includes(ord)) bad.push(`${file} ${ord}`);
+  }
 }
 assert.equal(bad.length, 0, `ulovlige tegn: ${bad.join(', ')}`);
 

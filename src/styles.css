@@ -339,8 +339,17 @@ table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
 th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--line); vertical-align: top; }
 thead th { background: var(--teal); color: white; font-weight: 650; border-color: var(--teal-2); }
 tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #f7fbfb; }
-.def th { width: 34%; background: var(--teal); color: white; border-color: var(--teal-2); font-weight: 650; }
-.def td { background: white; }
+.def th,
+.def tbody tr:nth-child(even) th {
+  width: 34%;
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal-2);
+  font-weight: 650;
+}
+.def td,
+.def tbody tr:nth-child(even) td { background: white; }
+.def td { overflow-wrap: anywhere; }
 .table-wrap { overflow-x: auto; margin-bottom: 12px; }
 .levels { min-width: 760px; }
 .levels select { min-width: 88px; }
@@ -486,6 +495,17 @@ tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #f7fbfb; 
   table.responsive td { display: flex; justify-content: space-between; gap: 12px; border-width: 0 0 1px; }
   table.responsive td::before { content: attr(data-label); font-weight: 700; color: var(--muted); }
   .docs.responsive td:last-child { display: block; }
+  table.def, table.def tbody, table.def tr { display: block; width: 100%; }
+  table.def th,
+  table.def td,
+  table.def tbody tr:nth-child(even) th,
+  table.def tbody tr:nth-child(even) td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  table.def td,
+  table.def tbody tr:nth-child(even) td { border-top: 0; }
 }
 @media (min-width: 960px) {
   .app { display: grid; grid-template-columns: 260px 1fr; }

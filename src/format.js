@@ -7,8 +7,16 @@ export function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
+export function klsPdfHref() {
+  return `${import.meta.env.BASE_URL}docs/KLS-Zenko-Danmark-asbest.pdf`;
+}
+
+export function klsDocxHref() {
+  return `${import.meta.env.BASE_URL}docs/KLS-Zenko-Danmark-asbest.docx`;
+}
+
 export function pdfHref() {
-  return `${import.meta.env.BASE_URL}docs/KLS-Zenko-Danmark-asbest-v3.pdf`;
+  return klsPdfHref();
 }
 
 export function demoSagHref() {

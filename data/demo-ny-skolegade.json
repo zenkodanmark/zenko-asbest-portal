@@ -11,9 +11,9 @@
   "arbejde": "Asbest, bølgeeternit tag",
   "bygherre": "[UDFYLD]",
   "periode": "[UDFYLD]",
-  "sluse": "[UDFYLD]",
+  "sluse": "3-kammersluse og miljøvogn efter opgave",
   "foerstehjaelp": "Før personen ud af området via slusen hvis muligt. Livreddende førstehjælp går forud.",
-  "foerstehjaelpNote": "[TJEK] mod Zenkos beredskabsplan",
+  "foerstehjaelpNote": "Nødprocedure på en rigtig sag skrives i bilag 11.",
   "faRolle": "Fagligt ansvarlig",
   "telefon": "+45 23232383",
   "virksomhed": "Zenko Danmark ApS",
@@ -30,16 +30,14 @@
     "Langsomtgående dyksav med procesudsug"
   ],
   "bemanding": [
-    "2 medarbejdere, kompetenceniveau 1",
-    "2 medarbejdere, kompetenceniveau 2",
-    "2 medarbejdere, kompetenceniveau 3",
-    "1 fagligt ansvarlig"
+    "Kun medarbejdere med gyldigt AMU 22907 bevis",
+    "Kompetenceniveau efter bilag 03",
+    "Fagligt ansvarlig fører tilsyn ved opstart og dagligt"
   ],
   "vaernemidler": [
-    "Turbomaske med P3-filter",
-    "Dragt",
-    "Handsker",
-    "Gummistøvler"
+    "Helmaske med turboenhed og P3-filter",
+    "Engangsdragt type 5/6",
+    "Asbest big bags"
   ],
   "luftrenser": {
     "rumfang": "2.270 m³",
@@ -72,10 +70,10 @@
           "fil": "docs/sagsinfo.pdf"
         },
         {
-          "navn": "Kvalitetshåndbog, KLS version 0.3",
-          "status": "Udkast",
-          "dato": "8.12.2026",
-          "fil": "../../docs/KLS-Zenko-Danmark-asbest-v3.pdf"
+          "navn": "Kvalitetshåndbog, KLS",
+          "status": "Gældende",
+          "dato": "11.12.2026",
+          "fil": "../../docs/KLS-Zenko-Danmark-asbest.pdf"
         }
       ]
     },
@@ -85,7 +83,7 @@
       "tekst": [
         "Anmeldelse til Arbejdstilsynet sendes digitalt via Virk, før arbejdet begynder, så vidt muligt senest 3 dage før.",
         "Affaldsanmeldelse til kommunen skal ske af bygherren. Kvittering: [UDFYLD].",
-        "[TJEK] Afslutning senest 3 uger efter. Fristen står ikke som kontrolleret regel i KLS version 0.3."
+        "Arbejdet starter først, når bygherrens kvittering foreligger. Ved mere end 1 ton skal kommunal tilladelse også foreligge."
       ],
       "dokumenter": [
         {
@@ -197,10 +195,9 @@
       "titel": "Bemanding",
       "tekst": [
         "Kun roller. Ingen navne.",
-        "2 medarbejdere, kompetenceniveau 1.",
-        "2 medarbejdere, kompetenceniveau 2.",
-        "2 medarbejdere, kompetenceniveau 3.",
-        "1 fagligt ansvarlig."
+        "Kun medarbejdere med gyldigt AMU 22907 bevis.",
+        "Kompetenceniveau efter bilag 03.",
+        "Fagligt ansvarlig fører tilsyn ved opstart og dagligt."
       ],
       "dokumenter": [
         {
@@ -215,10 +212,9 @@
       "id": "vaernemidler",
       "titel": "Værnemidler",
       "tekst": [
-        "Turbomaske med P3-filter.",
-        "Dragt.",
-        "Handsker.",
-        "Gummistøvler."
+        "Helmaske med turboenhed og P3-filter.",
+        "Engangsdragt type 5/6. Kasseres som asbestaffald efter hver arbejdsgang.",
+        "Asbest big bags."
       ],
       "dokumenter": [
         {
@@ -233,9 +229,9 @@
       "id": "luftrenser",
       "titel": "Luftrenser",
       "tekst": [
+        "Miljøbox med HEPA 13 lejes til sagen. Afkast til det fri. Kontrol ved modtagelse.",
         "Rumfang i demoen: 2.270 m³.",
-        "10 luftskifter i timen giver 22.700 m³/t.",
-        "KLS'en nævner, at kursusmaterialet anbefaler ca. 10 luftskift i timen. Rumfang og ydelse her er demosagens egne tal."
+        "10 luftskifter i timen giver 22.700 m³/t. Rumfang og ydelse er demosagens egne tal."
       ],
       "dokumenter": [
         {
@@ -250,8 +246,8 @@
       "id": "maaling",
       "titel": "Målinger og frigivelse",
       "tekst": [
-        "Måleresultater: [UDFYLD].",
-        "Frigivelse: [UDFYLD]. Ikke frigivet i denne demo."
+        "Kvalitetskontrol ved geltapeprøve eller luftmåling. Grænseværdi 0,003 fiber/cm³.",
+        "Frigivelse: [UDFYLD]. Ikke frigivet i denne demo. Området frigives først, når kontrollen er godkendt."
       ],
       "dokumenter": [
         {
@@ -266,7 +262,8 @@
       "id": "affald",
       "titel": "Affald og kvitteringer",
       "tekst": [
-        "Transportør og modtager: [UDFYLD].",
+        "Asbestaffald befugtes efter behov, emballeres i lukkede mærkede sække eller big bags og opbevares aflåst.",
+        "Bortskaffelse efter kommunens anvisning. Transportør og modtager: [UDFYLD].",
         "Kvittering for aflevering: [UDFYLD]."
       ],
       "dokumenter": [

@@ -2,7 +2,7 @@ import { BILAG_05, BILAG_08 } from '../checklists.js';
 import {
   COMPANY, DOKUMENTER, checkCount, fieldStats, safeUrl, STATUS_LABEL, TYPE_KORT, svarTekst, visDato, visTid,
 } from '../model.js';
-import { esc, linkHtml, pdfHref } from '../format.js';
+import { esc, klsDocxHref, klsPdfHref, linkHtml } from '../format.js';
 
 export function renderKontrol(state) {
   const stats = fieldStats(state);
@@ -13,34 +13,36 @@ export function renderKontrol(state) {
       <h1>Oversigt til kontrolinstansen</h1>
       <p class="lede">${esc(COMPANY.navn)}</p>
       <p>CVR ${esc(COMPANY.cvr)} · ${esc(COMPANY.adresse)}, ${esc(COMPANY.postnr)} ${esc(COMPANY.by)}</p>
-      <p>KLS version ${esc(COMPANY.version)} udkast · ${esc(COMPANY.dato)}</p>
-      <p class="hero-note">${esc(COMPANY.status)}</p>
+      <p>${esc(COMPANY.version)} · ${esc(COMPANY.dato)}</p>
+      <p class="hero-note">${esc(COMPANY.status)}. Certificeringsaftale ${esc(COMPANY.kiAftale)}.</p>
       <p>Til ${esc(COMPANY.kiNavn)}, ${esc(COMPANY.kiAdresse)}</p>
     </header>
     <div class="noprint toolbar">
       <button type="button" class="btn btn-primary" data-action="print">Print eller gem som PDF</button>
-      <a class="btn btn-ghost" href="${esc(pdfHref())}" target="_blank" rel="noopener">Åbn KLS-PDF</a>
+      <a class="btn btn-ghost" href="${esc(klsPdfHref())}" target="_blank" rel="noopener">Se KLS</a>
+      <a class="btn btn-ghost" href="${esc(klsDocxHref())}" download>Hent KLS</a>
     </div>
-    <p class="note">Skrivebeskyttet udkast. Oplysningerne er det, der ligger i denne browser. De er ikke sendt automatisk. Kontrollen kan få en JSON-eksport og importere den her.</p>
+    <p class="note">Skrivebeskyttet oversigt. Oplysningerne er det, der ligger i denne browser. De er ikke sendt automatisk. Kontrollen kan få en JSON-eksport og importere den her.</p>
     <section class="card">
       <header class="card-h"><h2>Status</h2></header>
       <div class="stats compact">
-        <div class="stat"><span>Gule felter udfyldt</span><strong>${stats.udfyldt}</strong><small>af ${stats.iAlt}</small></div>
-        <div class="stat"><span>Åbne felter</span><strong>${stats.aabne}</strong><small>afsnit 3.1</small></div>
+        <div class="stat"><span>Stamdata udfyldt</span><strong>${stats.udfyldt}</strong><small>af ${stats.iAlt}</small></div>
+        <div class="stat"><span>Tomme felter</span><strong>${stats.aabne}</strong><small>KLS-data</small></div>
         <div class="stat"><span>Sager</span><strong>${state.sager.length}</strong><small>i denne browser</small></div>
-        <div class="stat"><span>FA</span><strong>Ansøges</strong><small>ikke godkendt endnu</small></div>
+        <div class="stat"><span>FA</span><strong>Niveau ${esc(COMPANY.oleNiveau)}</strong><small>${esc(COMPANY.fa)}</small></div>
       </div>
       <table class="def">
-        <tr><th>Fagligt ansvarlig</th><td>${esc(COMPANY.fa)}. AMU 22907 ${esc(COMPANY.amu22907)}. AMU 22276 ${esc(COMPANY.amu22276)}. ${esc(COMPANY.faStatus)}</td></tr>
+        <tr><th>Direktør</th><td>${esc(COMPANY.direktor)}</td></tr>
+        <tr><th>Fagligt ansvarlig</th><td>${esc(COMPANY.fa)}. Niveau ${esc(COMPANY.oleNiveau)}. AMU 22907, bevis ${esc(COMPANY.amu22907)}. AMU 22276, bevis ${esc(COMPANY.amu22276)}. ${esc(COMPANY.faTimer)}.</td></tr>
         <tr><th>KLS-ansvarlig</th><td>${esc(COMPANY.klsa)}</td></tr>
-        <tr><th>Stedfortræder</th><td>${esc(COMPANY.stedfortraeder)}. ${esc(svarTekst(6, state) || 'Bevisdato ikke udfyldt')}</td></tr>
+        <tr><th>Stedfortræder</th><td>${esc(COMPANY.stedfortraeder)}. Niveau ${esc(COMPANY.federicoNiveau)}. AMU 22907, bevis ${esc(COMPANY.federicoAmu)}. ${esc(svarTekst(6, state))}</td></tr>
         <tr><th>Kontaktperson</th><td>${esc(svarTekst(19, state) || 'Ikke udfyldt')}</td></tr>
         <tr><th>Aftale</th><td>${esc(svarTekst(20, state) || 'Ikke udfyldt')}</td></tr>
         <tr><th>Udskrevet</th><td>${esc(now)}</td></tr>
       </table>
     </section>
     <section class="card">
-      <header class="card-h"><h2>Gule felter</h2></header>
+      <header class="card-h"><h2>KLS-stamdata</h2></header>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Nr.</th><th>Felt</th><th>Status</th><th>Svar</th></tr></thead>
@@ -63,8 +65,8 @@ export function renderKontrol(state) {
           <tbody>
             ${DOKUMENTER.map((dok) => {
               const href = safeUrl(state.dokumentLinks[dok.id] || '');
-              const fil = dok.fil ? linkHtml(pdfHref(), 'PDF i portalen') : '';
-              const link = href ? linkHtml(href, href) : '<span class="muted">Intet delingslink</span>';
+              const fil = dok.fil ? `${linkHtml(klsPdfHref(), 'Se KLS')} ${linkHtml(klsDocxHref(), 'Hent KLS')}` : '';
+              const link = href ? linkHtml(href, href) : (dok.fil ? '' : '<span class="muted">Intet delingslink</span>');
               return `<tr><td>${esc(dok.nr)}</td><td>${esc(dok.titel)}</td><td>${esc(dok.version)}</td><td>${esc(dok.status)}</td><td class="print-url">${fil} ${link}</td></tr>`;
             }).join('')}
           </tbody>
@@ -75,7 +77,7 @@ export function renderKontrol(state) {
       <header class="card-h"><h2>Sager</h2></header>
       ${state.sager.length === 0 ? '<p class="empty">Ingen sager i denne browser.</p>' : state.sager.map((sag) => sagBlok(sag)).join('')}
     </section>
-    <p class="fine">Paragraffer i sagsbilagene henviser til BEK 1328. Fra 1.1.2027 gælder BEK 1002, hvor numrene fra § 8 og frem er én lavere. Affaldsreglerne er i KLS v0.3 ikke læst som kilde og skal kontrolleres.</p>
+    <p class="fine">Paragraffer i sagsbilagene henviser til BEK 1328. Fra 1.1.2027 gælder BEK 1002, hvor numrene fra § 8 og frem er én lavere.</p>
   </article>`;
 }
 

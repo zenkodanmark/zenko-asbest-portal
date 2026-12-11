@@ -148,7 +148,7 @@ p { margin: 0 0 0.7rem; }
   font-size: 0.82rem;
   letter-spacing: 0.04em;
 }
-.badge-udkast { background: #e7eef3; color: var(--navy); }
+.badge-ok { background: #e5f4ef; color: #0f6b4c; }
 .dok a { font-weight: 700; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 0; }
